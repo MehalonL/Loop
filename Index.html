@@ -13,7 +13,6 @@
       --bg-black: #000000;
       --bg-canvas: #F6F7FA;
       --royal-blue: #002E99;
-      --royal-deep: #001F6B;
       --royal-mid: #1649B8;
       --royal-tint: #DCE6FA;
       --amber-gold: #F5A614;
@@ -40,7 +39,7 @@
       overflow: hidden;
     }
 
-    /* Enforces strict 9:16 portrait aspect ratio on a solid clean background */
+    /* Enforces strict 9:16 portrait aspect ratio on a clean solid background */
     .display-container {
       width: min(100vw, calc(100vh * 9 / 16));
       height: min(100vh, calc(100vw * 16 / 9));
@@ -54,7 +53,7 @@
       flex-direction: column;
     }
 
-    /* Full-screen animated diagonal bands sweeping across the entire 9:16 canvas */
+    /* Full-screen animated diagonal bands sweeping across the upper light canvas */
     .ambient-backdrop {
       position: absolute;
       inset: 0;
@@ -89,52 +88,52 @@
     }
 
     .bg-stream-primary {
-      animation: diagonalFlowDown 18s ease-in-out infinite;
+      animation: diagonalFlowDown 20s ease-in-out infinite;
     }
 
     .bg-stream-secondary {
-      animation: diagonalFlowUp 22s ease-in-out infinite;
+      animation: diagonalFlowUp 24s ease-in-out infinite;
     }
 
-    /* Pinned Top Header with crisp transparent pass-through for background bands */
+    /* Pinned Top Header with zero horizontal side gaps for full-bleed bars */
     .pinned-top-header {
       position: relative;
       z-index: 10;
       flex-shrink: 0;
       width: 100%;
-      padding: 2.5% 4.5% 1.6%;
+      padding: 0;
       background-color: transparent;
       display: flex;
       flex-direction: column;
-      gap: 1.4vh;
+    }
+
+    /* Edge-to-edge full-bleed top banner */
+    .imd-top-bar {
+      width: 100%;
+      padding: 1.05vh 4%;
+      background-color: var(--royal-blue);
+      color: var(--surface-white);
+      text-align: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.8rem, 1.56vh, 1.18rem);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.25;
     }
 
     .slice-header {
       width: 100%;
-      padding: 0.2vh 0.5% 0.3vh;
+      padding: 1.35vh 4% 1.05vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
 
-    .imd-top-bar {
-      width: 100%;
-      padding: 0.8vh 2%;
-      background-color: var(--royal-blue);
-      color: var(--surface-white);
-      font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.75rem, 1.48vh, 1.12rem);
-      font-weight: 800;
-      letter-spacing: 0.21em;
-      text-transform: uppercase;
-      line-height: 1.25;
-    }
-
     .title-lockup {
       position: relative;
       width: 100%;
-      margin-top: 0.9vh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -143,7 +142,7 @@
     .title-line {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(1.9rem, 4.4vh, 3.35rem);
+      font-size: clamp(1.95rem, 4.45vh, 3.4rem);
       font-weight: 800;
       line-height: 0.95;
       letter-spacing: 0.01em;
@@ -152,8 +151,8 @@
     }
 
     .title-line--journey {
-      margin-top: 0.12vh;
-      font-size: clamp(2.15rem, 5.15vh, 3.9rem);
+      margin-top: 0.14vh;
+      font-size: clamp(2.2rem, 5.2vh, 3.95rem);
       font-weight: 900;
       line-height: 0.88;
       letter-spacing: -0.03em;
@@ -163,7 +162,7 @@
 
     .bazaar-overlay {
       position: relative;
-      margin-top: -1.4vh;
+      margin-top: -1.35vh;
       margin-right: 4%;
       display: inline-flex;
       flex-direction: column;
@@ -176,23 +175,23 @@
         transform: translate3d(0, 0, 0) scale(1);
       }
       50% {
-        transform: translate3d(0, -0.25vh, 0) scale(1.02);
+        transform: translate3d(0, -0.22vh, 0) scale(1.02);
       }
     }
 
     .bazaar-script-text {
       font-family: "Caveat", cursive;
-      font-size: clamp(3.25rem, 7.6vh, 5.7rem);
+      font-size: clamp(3.3rem, 7.65vh, 5.75rem);
       font-weight: 700;
       line-height: 0.82;
       letter-spacing: 0.01em;
       color: var(--amber-gold);
-      animation: scriptGentleFloat 4.8s ease-in-out infinite;
+      animation: scriptGentleFloat 5s ease-in-out infinite;
     }
 
     .bazaar-underline-svg {
       width: 112%;
-      height: 1.6vh;
+      height: 1.55vh;
       margin-top: -0.15vh;
       overflow: visible;
     }
@@ -209,75 +208,47 @@
     .bazaar-underline-stroke {
       stroke-dasharray: 260;
       stroke-dashoffset: 0;
-      animation: sweepUnderline 7.5s ease-in-out infinite;
+      animation: sweepUnderline 8s ease-in-out infinite;
     }
 
-    /* High-Hierarchy Date & Venue Lockup */
+    /* Full-Bleed Solid Ochre/Amber Info Box framed by thin crisp #002E99 rules */
     .slice-schedule {
       width: 100%;
+      padding: 2.8vh 4%;
       background-color: var(--amber-gold);
-      border-top: 0.45vh solid var(--royal-blue);
-      border-bottom: 0.45vh solid var(--royal-blue);
+      border-top: 0.35vh solid var(--royal-blue);
+      border-bottom: 0.35vh solid var(--royal-blue);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      overflow: hidden;
-    }
-
-    .schedule-date-row {
-      width: 100%;
-      padding: 1.15vh 3% 0.95vh;
-      background-color: var(--amber-gold);
+      gap: 0.55vh;
     }
 
     .schedule-date-line {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(1.05rem, 2.28vh, 1.75rem);
+      font-size: clamp(1.12rem, 2.4vh, 1.85rem);
       font-weight: 900;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--royal-deep);
+      color: var(--royal-blue);
       line-height: 1.18;
     }
 
-    .schedule-meta-row {
-      width: 100%;
-      padding: 0.85vh 3%;
-      background-color: var(--royal-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6vh 1.8%;
-    }
-
-    .schedule-time-pill {
-      display: inline-block;
-      padding: 0.25vh 1.4%;
-      background-color: var(--amber-gold);
-      color: var(--royal-deep);
-      font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.84rem, 1.75vh, 1.35rem);
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      line-height: 1.2;
-    }
-
-    .schedule-venue-line {
+    .schedule-sub-line {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.9rem, 1.88vh, 1.45rem);
+      font-size: clamp(0.92rem, 1.92vh, 1.48rem);
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--surface-white);
-      line-height: 1.2;
+      color: var(--royal-blue);
+      line-height: 1.24;
     }
 
-    /* Main Content Stage: Theme + One-by-One Sequential Activities */
+    /* Main Content Stage: Theme + Lower Royal-Blue Sequential Activities */
     .content-stage {
       position: relative;
       z-index: 5;
@@ -286,12 +257,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 0.6vh 0 0;
+      padding: 0;
     }
 
     .slice-theme {
       width: 100%;
-      padding: 0.5vh 5.5% 1.4vh;
+      padding: 1.7vh 5.5% 1.8vh;
       text-align: center;
       flex-shrink: 0;
     }
@@ -299,7 +270,7 @@
     .theme-title {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(1.28rem, 2.68vh, 2.08rem);
+      font-size: clamp(1.26rem, 2.65vh, 2.05rem);
       font-weight: 800;
       line-height: 1.18;
       color: var(--royal-blue);
@@ -309,27 +280,26 @@
       margin: 0.85vh auto 0;
       max-width: 94%;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.92rem, 1.88vh, 1.42rem);
+      font-size: clamp(0.92rem, 1.86vh, 1.4rem);
       font-weight: 600;
       line-height: 1.38;
       color: var(--royal-blue);
     }
 
-    /* Solid Royal-Blue Activities Stage with full-screen diagonal overlay motion */
+    /* Full-Bleed Royal-Blue Activities Stage filling the lower half of the 9:16 canvas */
     .activities-stage {
       position: relative;
       width: 100%;
       flex: 1 1 auto;
       background-color: var(--royal-blue);
-      padding: 2.8vh 5.5% 3.2vh;
+      padding: 1.4vh 6% 1.8vh;
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
-      gap: 1.6vh;
       overflow: hidden;
     }
 
-    /* Continuation of diagonal moving bands across the lower royal-blue canvas */
+    /* Subtle diagonal deep-blue geometric stripes drifting across the lower canvas */
     .activities-backdrop-svg {
       position: absolute;
       inset: 0;
@@ -343,29 +313,26 @@
       position: relative;
       z-index: 2;
       width: 100%;
+      flex: 1 1 25%;
       display: flex;
       align-items: center;
-      gap: 4.5%;
-      padding: 1.25vh 3%;
-      border-left: 0.55vh solid transparent;
+      gap: 4.8%;
+      padding: 1.1vh 1%;
+      border-bottom: 0.16vh solid rgba(255, 255, 255, 0.2);
       opacity: 0;
-      transform: translate3d(-4%, 0, 0);
+      transform: translate3d(-6%, 1.4vh, 0);
       transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.45s ease,
-        background-color 0.45s ease;
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .activity-row:last-of-type {
+      border-bottom: none;
     }
 
     .activity-row.is-revealed {
       opacity: 1;
       transform: translate3d(0, 0, 0);
-    }
-
-    .activity-row.is-focused {
-      border-left-color: var(--amber-gold);
-      background-color: rgba(255, 255, 255, 0.1);
-      transform: translate3d(1.2%, 0, 0);
     }
 
     .white-badge-ring {
@@ -378,29 +345,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .activity-row.is-focused .white-badge-ring {
-      transform: scale(1.08);
-    }
-
-    .white-badge-ring::before {
-      content: "";
-      position: absolute;
-      inset: -0.45vh;
-      border-radius: 50%;
-      border: 0.24vh dashed rgba(245, 166, 20, 0.88);
-      animation: badgeHaloRotate 14s linear infinite;
-    }
-
-    @keyframes badgeHaloRotate {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
+    .activity-row.is-active-highlight .white-badge-ring {
+      transform: scale(1.07);
     }
 
     .activity-icon-svg {
@@ -449,44 +398,40 @@
 
     .motion-bag {
       transform-origin: 50% 35%;
-      animation: bagSway 3.4s ease-in-out infinite;
+      animation: bagSway 3.6s ease-in-out infinite;
     }
 
     .motion-brush {
       transform-origin: 68% 42%;
-      animation: brushPivot 3s ease-in-out infinite;
+      animation: brushPivot 3.2s ease-in-out infinite;
     }
 
     .motion-steam-1 {
-      animation: bowlSteamLift 2.3s ease-in-out infinite;
+      animation: bowlSteamLift 2.4s ease-in-out infinite;
     }
 
     .motion-steam-2 {
-      animation: bowlSteamLift 2.3s ease-in-out 0.55s infinite;
+      animation: bowlSteamLift 2.4s ease-in-out 0.6s infinite;
     }
 
     .motion-steam-3 {
-      animation: bowlSteamLift 2.3s ease-in-out 1.1s infinite;
+      animation: bowlSteamLift 2.4s ease-in-out 1.2s infinite;
     }
 
     .motion-people {
       transform-origin: 50% 55%;
-      animation: peoplePulse 3.6s ease-in-out infinite;
+      animation: peoplePulse 3.8s ease-in-out infinite;
     }
 
-    /* Large, bold two-line activity descriptions */
+    /* Crisp white two-line activity text */
     .activity-caption {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(1.18rem, 2.55vh, 1.95rem);
+      font-size: clamp(1.18rem, 2.52vh, 1.95rem);
       font-weight: 700;
       line-height: 1.24;
       letter-spacing: -0.01em;
       color: var(--surface-white);
-    }
-
-    .activity-row.is-focused .activity-caption {
-      color: var(--amber-gold);
     }
   </style>
 </head>
@@ -505,10 +450,11 @@
       </g>
     </svg>
 
-    <!-- Pinned Top Header with Strong Visual Hierarchy -->
+    <!-- Pinned Full-Bleed Top Header -->
     <div class="pinned-top-header">
+      <div class="imd-top-bar">INTERNATIONAL MIGRANTS DAY 2026</div>
+
       <header class="slice-header">
-        <div class="imd-top-bar">INTERNATIONAL MIGRANTS DAY 2026</div>
         <div class="title-lockup">
           <h1 class="title-line">BEYOND THE</h1>
           <h1 class="title-line title-line--journey">JOURNEY</h1>
@@ -528,19 +474,15 @@
         </div>
       </header>
 
-      <!-- High-Contrast Date, Time & Venue Lockup -->
+      <!-- Full-Bleed Ochre/Amber Info Box with Thin Royal-Blue Borders -->
       <section class="slice-schedule" aria-label="Event Date and Venue">
-        <div class="schedule-date-row">
-          <p class="schedule-date-line">SATURDAY, 12 DECEMBER 2026</p>
-        </div>
-        <div class="schedule-meta-row">
-          <span class="schedule-time-pill">FROM 10:30</span>
-          <p class="schedule-venue-line">NAFLET HOTEL, ARADA PARK</p>
-        </div>
+        <p class="schedule-date-line">SATURDAY, 12 DECEMBER 2026</p>
+        <p class="schedule-sub-line">STARTING FROM 10:30 | NAFLET HOTEL,</p>
+        <p class="schedule-sub-line">ARADA PARK</p>
       </section>
     </div>
 
-    <!-- Main Stage: Theme + One-by-One Sequential Activities Reveal -->
+    <!-- Main Stage: Theme + Lower Royal-Blue Sequential Activities -->
     <main class="content-stage">
       <section class="slice-theme" aria-label="Event Theme and Invitation">
         <h2 class="theme-title">Celebrating Culture, Creativity &amp; Connection</h2>
@@ -548,7 +490,7 @@
       </section>
 
       <section class="activities-stage" id="activitiesStage" aria-label="Bazaar Activities">
-        <!-- Full-Screen Animated Diagonal Bands across Lower Royal-Blue Canvas -->
+        <!-- Subtle Diagonal Deep-Blue Stripes across Lower Royal-Blue Canvas -->
         <svg class="activities-backdrop-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <g class="bg-stream-primary">
             <polygon points="-40,18 140,-28 140,-12 -40,34" fill="#1649B8" fill-opacity="0.48" />
@@ -570,7 +512,7 @@
               </g>
             </svg>
           </div>
-          <p class="activity-caption">Discover local<br />products &amp; businesses</p>
+          <p class="activity-caption">Discover local products<br />&amp; businesses</p>
         </article>
 
         <article class="activity-row" data-step="1">
@@ -600,7 +542,7 @@
               <path d="M36 86H64" stroke="#002E99" stroke-width="6.5" stroke-linecap="round" />
             </svg>
           </div>
-          <p class="activity-caption">Experience<br />food and traditions</p>
+          <p class="activity-caption">Experience food<br />and traditions</p>
         </article>
 
         <article class="activity-row" data-step="3">
@@ -628,42 +570,40 @@
         const rows = Array.from(document.querySelectorAll(".activity-row"));
         if (!rows.length) return;
 
-        /* Sequential reveal timeline:
-           0..3: reveal each activity one by one and highlight it
-           4: hold all four visible together
-           5: reset cleanly to start next loop */
+        /* Sequential reveal timeline with 3x prolonged hold:
+           - Stagger interval per activity: 3600ms (3.6s)
+           - Full completion hold (all 4 visible): 13500ms (13.5s)
+           - Clean reset before looping continuously */
+        const STAGGER_HOLD_MS = 3600;
+        const ALL_VISIBLE_HOLD_MS = 13500;
+        const RESET_PAUSE_MS = 650;
+
         let stepIndex = 0;
 
         function renderStep(step) {
           if (step >= 0 && step < rows.length) {
             rows.forEach((row, idx) => {
-              if (idx <= step) {
-                row.classList.add("is-revealed");
-              } else {
-                row.classList.remove("is-revealed");
-              }
-              row.classList.toggle("is-focused", idx === step);
+              row.classList.toggle("is-revealed", idx <= step);
+              row.classList.toggle("is-active-highlight", idx === step);
             });
           } else if (step === rows.length) {
-            /* Hold all four activities revealed together */
             rows.forEach((row) => {
               row.classList.add("is-revealed");
-              row.classList.remove("is-focused");
+              row.classList.remove("is-active-highlight");
             });
           } else {
-            /* Clear before starting next cycle */
             rows.forEach((row) => {
-              row.classList.remove("is-revealed", "is-focused");
+              row.classList.remove("is-revealed", "is-active-highlight");
             });
           }
         }
 
         function scheduleNext() {
-          let delayMs = 1550;
+          let delayMs = STAGGER_HOLD_MS;
           if (stepIndex === rows.length) {
-            delayMs = 2500;
+            delayMs = ALL_VISIBLE_HOLD_MS;
           } else if (stepIndex > rows.length) {
-            delayMs = 450;
+            delayMs = RESET_PAUSE_MS;
           }
 
           window.setTimeout(function () {
@@ -679,7 +619,7 @@
         renderStep(0);
         scheduleNext();
       } catch (err) {
-        /* Fallback: ensure all four activities are visible if scripting is restricted */
+        /* Fallback: ensure all four activities remain visible if scripting fails */
         document.querySelectorAll(".activity-row").forEach((row) => {
           row.classList.add("is-revealed");
         });
