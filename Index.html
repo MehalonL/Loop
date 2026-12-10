@@ -1,580 +1,678 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
-    <title>Career Development Clinic - Poster</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-touch-callout: none;
-            -webkit-user-select: none;
-            -khtml-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the Journey Bazaar — International Migrants Day 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Standard CSS comments only; zero double-slash comments inside style rules */
+    :root {
+      --bg-black: #000000;
+      --bg-canvas: #F6F7FA;
+      --royal-blue: #002E99;
+      --royal-mid: #1649B8;
+      --royal-tint: #E3EAF8;
+      --amber-gold: #F5A614;
+      --amber-warm: #E59608;
+      --surface-white: #FFFFFF;
+    }
 
-        html, body {
-            width: 100vw;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            background: #0f172a;
-            font-family: 'Open Sans', 'Montserrat', sans-serif;
-            touch-action: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        .display-viewport {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #dbe4f0;
-            touch-action: none;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 3vh 4vw;
-        }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-black);
+      color: var(--royal-blue);
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
 
-        .bg-holder {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+    /* Enforces strict 9:16 portrait aspect ratio on a solid clean background */
+    .display-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      aspect-ratio: 9 / 16;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      background-color: var(--bg-canvas);
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .poster-content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+    /* Subtle solid diagonal geometric ribbons with zero gradients or dots */
+    .ambient-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-        .brand-navy {
-            color: #1a3b8b;
-        }
-        .bg-brand-navy {
-            background-color: #1a3b8b;
-        }
+    @keyframes diagonalSweepLeft {
+      0%, 100% {
+        transform: translate3d(-3%, -1%, 0) skewY(-18deg);
+      }
+      50% {
+        transform: translate3d(3%, 1%, 0) skewY(-18deg);
+      }
+    }
 
-        /* Shimmer Animation Keyframes */
-        @keyframes shimmer {
-            0% { transform: translateX(-150%) skewX(-20deg); }
-            20% { transform: translateX(150%) skewX(-20deg); }
-            100% { transform: translateX(150%) skewX(-20deg); }
-        }
+    @keyframes diagonalSweepRight {
+      0%, 100% {
+        transform: translate3d(3%, 1%, 0) skewY(-18deg);
+      }
+      50% {
+        transform: translate3d(-3%, -1%, 0) skewY(-18deg);
+      }
+    }
 
-        /* Attention Pulse Keyframes for Active Card */
-        @keyframes attentionPulse {
-            0% { box-shadow: 0 1vh 2.5vh rgba(0, 0, 0, 0.04), 0 0 0 0 rgba(16, 185, 129, 0.4); }
-            50% { box-shadow: 0 1vh 2.5vh rgba(0, 0, 0, 0.04), 0 0 0 1.2vh rgba(16, 185, 129, 0.2); }
-            100% { box-shadow: 0 1vh 2.5vh rgba(0, 0, 0, 0.04), 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
+    .bg-band-a {
+      animation: diagonalSweepLeft 16s ease-in-out infinite;
+    }
 
-        /* Live Pulse Animation */
-        @keyframes livePulse {
-            0% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.75; transform: scale(1.04); }
-            100% { opacity: 1; transform: scale(1); }
-        }
+    .bg-band-b {
+      animation: diagonalSweepRight 20s ease-in-out infinite;
+    }
 
-        /* Fluid session card styling matching framework */
-        .session-card {
-            background-color: rgba(240, 245, 255, 0.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 1.5vh;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 1vh 2.5vh rgba(0, 0, 0, 0.04);
-            padding: 1.4vh 2.5vw;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: border 0.3s ease, box-shadow 0.3s ease;
-        }
+    /* Pinned Top Header with crisp solid edge and zero feathering */
+    .pinned-top-header {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      width: 100%;
+      padding: 2.6% 5% 2%;
+      background-color: var(--bg-canvas);
+      border-bottom: 0.25vh solid var(--royal-tint);
+      display: flex;
+      flex-direction: column;
+      gap: 1.3vh;
+    }
 
-        .session-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            pointer-events: none;
-            animation: shimmer 6s infinite ease-in-out;
-            z-index: 4;
-        }
+    .slice-header {
+      width: 100%;
+      padding: 0.4vh 1% 0.5vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
-        #session-card-0::after { animation-delay: 0s; }
-        #session-card-1::after { animation-delay: 1.5s; }
-        #session-card-2::after { animation-delay: 3s; }
-        #session-card-3::after { animation-delay: 4.5s; }
+    .imd-top-bar {
+      width: 96%;
+      padding: 0.7vh 2%;
+      background-color: var(--royal-blue);
+      color: var(--surface-white);
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.7rem, 1.38vh, 1.05rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
 
-        .session-card.today-card {
-            border: 2px solid rgba(16, 185, 129, 0.8);
-            animation: attentionPulse 3s infinite ease-in-out;
-        }
+    .title-lockup {
+      position: relative;
+      width: 100%;
+      margin-top: 0.9vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-        .badge-live-pulse {
-            animation: livePulse 1.5s infinite ease-in-out;
-        }
+    .title-line {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(1.85rem, 4.35vh, 3.3rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: var(--royal-blue);
+      text-transform: uppercase;
+    }
 
-        .session-card-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+    .title-line--journey {
+      margin-top: 0.14vh;
+      font-size: clamp(2.1rem, 5.1vh, 3.85rem);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      transform: scaleY(1.12);
+      transform-origin: center top;
+    }
 
-        .session-card-content {
-            position: relative;
-            z-index: 2;
-        }
+    .bazaar-overlay {
+      position: relative;
+      margin-top: -1.4vh;
+      margin-right: 4%;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transform: rotate(-4deg);
+    }
 
-        .session-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 1.2vh;
-            background-color: #1a3b8b;
-            border-top-left-radius: 1.5vh;
-            border-bottom-left-radius: 1.5vh;
-            z-index: 3;
-        }
-    </style>
+    @keyframes scriptGentleFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, -0.25vh, 0) scale(1.02);
+      }
+    }
+
+    .bazaar-script-text {
+      font-family: "Caveat", cursive;
+      font-size: clamp(3.2rem, 7.5vh, 5.6rem);
+      font-weight: 700;
+      line-height: 0.82;
+      letter-spacing: 0.01em;
+      color: var(--amber-gold);
+      animation: scriptGentleFloat 4.8s ease-in-out infinite;
+    }
+
+    .bazaar-underline-svg {
+      width: 112%;
+      height: 1.6vh;
+      margin-top: -0.15vh;
+      overflow: visible;
+    }
+
+    @keyframes sweepUnderline {
+      0%, 100% {
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dashoffset: 260;
+      }
+    }
+
+    .bazaar-underline-stroke {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 0;
+      animation: sweepUnderline 7.5s ease-in-out infinite;
+    }
+
+    /* Solid Amber Date & Venue Bar */
+    .slice-schedule {
+      width: 100%;
+      padding: 1.4vh 2.5%;
+      background-color: var(--amber-gold);
+      text-align: center;
+    }
+
+    .schedule-date-line {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.84rem, 1.7vh, 1.3rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--royal-blue);
+      line-height: 1.25;
+    }
+
+    .schedule-venue-line {
+      margin: 0.35vh 0 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.78rem, 1.55vh, 1.18rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--royal-blue);
+      line-height: 1.25;
+    }
+
+    /* Main Content Stage: Theme + One-by-One Sequential Activities */
+    .content-stage {
+      position: relative;
+      z-index: 5;
+      flex: 1 1 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.2vh 0 0;
+    }
+
+    .slice-theme {
+      width: 100%;
+      padding: 0.6vh 6% 1.6vh;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .theme-title {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(1.26rem, 2.65vh, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--royal-blue);
+    }
+
+    .theme-description {
+      margin: 1vh auto 0;
+      max-width: 92%;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.92rem, 1.9vh, 1.45rem);
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--royal-blue);
+    }
+
+    /* Solid Royal-Blue Activities Stage where items reveal one by one */
+    .activities-stage {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      background-color: var(--royal-blue);
+      padding: 3vh 7%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.2vh;
+      overflow: hidden;
+    }
+
+    .activity-row {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 4.5%;
+      padding: 1.3vh 3%;
+      border-left: 0.45vh solid transparent;
+      opacity: 0;
+      transform: translate3d(-4%, 0, 0);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s ease,
+        background-color 0.45s ease;
+    }
+
+    .activity-row.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .activity-row.is-focused {
+      border-left-color: var(--amber-gold);
+      background-color: rgba(255, 255, 255, 0.08);
+      transform: translate3d(1.2%, 0, 0);
+    }
+
+    .white-badge-ring {
+      position: relative;
+      flex-shrink: 0;
+      width: 8.2vh;
+      height: 8.2vh;
+      border-radius: 50%;
+      background-color: var(--surface-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .activity-row.is-focused .white-badge-ring {
+      transform: scale(1.08);
+    }
+
+    .white-badge-ring::before {
+      content: "";
+      position: absolute;
+      inset: -0.4vh;
+      border-radius: 50%;
+      border: 0.22vh dashed rgba(245, 166, 20, 0.82);
+      animation: badgeHaloRotate 14s linear infinite;
+    }
+
+    @keyframes badgeHaloRotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .activity-icon-svg {
+      width: 62%;
+      height: 62%;
+      overflow: visible;
+    }
+
+    @keyframes bagSway {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(0, -4%, 0) rotate(3deg);
+      }
+    }
+
+    @keyframes brushPivot {
+      0%, 100% {
+        transform: rotate(0deg) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: rotate(-10deg) translate3d(-3%, 3%, 0);
+      }
+    }
+
+    @keyframes bowlSteamLift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate3d(0, -8%, 0);
+        opacity: 0.4;
+      }
+    }
+
+    @keyframes peoplePulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    .motion-bag {
+      transform-origin: 50% 35%;
+      animation: bagSway 3.4s ease-in-out infinite;
+    }
+
+    .motion-brush {
+      transform-origin: 68% 42%;
+      animation: brushPivot 3s ease-in-out infinite;
+    }
+
+    .motion-steam-1 {
+      animation: bowlSteamLift 2.3s ease-in-out infinite;
+    }
+
+    .motion-steam-2 {
+      animation: bowlSteamLift 2.3s ease-in-out 0.55s infinite;
+    }
+
+    .motion-steam-3 {
+      animation: bowlSteamLift 2.3s ease-in-out 1.1s infinite;
+    }
+
+    .motion-people {
+      transform-origin: 50% 55%;
+      animation: peoplePulse 3.6s ease-in-out infinite;
+    }
+
+    .activity-caption {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.95rem, 2.02vh, 1.52rem);
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--surface-white);
+    }
+
+    .activity-row.is-focused .activity-caption {
+      color: var(--amber-gold);
+    }
+
+    /* Minimal solid footer control bar with zero feathering, gradients, or dots */
+    .minimal-footer {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      width: 100%;
+      padding: 0.9vh 5% 1.1vh;
+      background-color: var(--royal-blue);
+      border-top: 0.18vh solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .control-btn {
+      appearance: none;
+      border: 0.16vh solid rgba(255, 255, 255, 0.45);
+      background-color: transparent;
+      color: var(--surface-white);
+      border-radius: 999px;
+      padding: 0.48vh 2.4vw;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.7rem, 1.28vh, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .control-btn:hover,
+    .control-btn:focus-visible {
+      outline: none;
+      border-color: var(--amber-gold);
+      color: var(--amber-gold);
+    }
+
+    .control-btn.is-paused {
+      background-color: var(--amber-gold);
+      border-color: var(--amber-gold);
+      color: var(--royal-blue);
+    }
+  </style>
 </head>
 <body>
+  <div class="display-container" aria-label="International Migrants Day 2026: Beyond the Journey Bazaar">
+    <!-- Subtle Solid Diagonal Geometric Bands (zero gradients, zero dots) -->
+    <svg class="ambient-backdrop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect class="bg-band-a" x="-25" y="34" width="150" height="12" fill="#E3EAF8" fill-opacity="0.45" />
+      <rect class="bg-band-b" x="-25" y="54" width="150" height="10" fill="#E3EAF8" fill-opacity="0.32" />
+    </svg>
 
-    <div class="display-viewport" id="viewport">
-        <!-- Main Background Canvas -->
-        <div class="bg-holder">
-            <ambient-circles id="main-ambient"></ambient-circles>
+    <!-- Pinned Top Header with crisp solid edge -->
+    <div class="pinned-top-header">
+      <header class="slice-header">
+        <div class="imd-top-bar">INTERNATIONAL MIGRANTS DAY 2026</div>
+        <div class="title-lockup">
+          <h1 class="title-line">BEYOND THE</h1>
+          <h1 class="title-line title-line--journey">JOURNEY</h1>
+          <div class="bazaar-overlay">
+            <span class="bazaar-script-text">bazaar</span>
+            <svg class="bazaar-underline-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                class="bazaar-underline-stroke"
+                d="M 4 7 Q 52 1.5 96 6"
+                fill="none"
+                stroke="#F5A614"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
         </div>
+      </header>
 
-        <!-- App UI Layer -->
-        <div id="poster-app" class="poster-content">
-            <!-- Populated via script -->
-        </div>
+      <section class="slice-schedule" aria-label="Event Date and Venue">
+        <p class="schedule-date-line">SATURDAY, 12 DECEMBER 2026</p>
+        <p class="schedule-venue-line">STARTING FROM 10:30 | NAFLET HOTEL, ARADA PARK</p>
+      </section>
     </div>
 
-    <script>
-        /* TOUCH & CONTEXT LOCK */
-        document.addEventListener('touchstart', function(e) { e.preventDefault(); }, { passive: false });
-        document.addEventListener('touchmove', function(e) { e.preventDefault(); }, { passive: false });
-        document.addEventListener('touchend', function(e) { e.preventDefault(); }, { passive: false });
-        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    <!-- Main Stage: Theme + One-by-One Sequential Activities Reveal -->
+    <main class="content-stage">
+      <section class="slice-theme" aria-label="Event Theme and Invitation">
+        <h2 class="theme-title">Celebrating Culture, Creativity &amp; Connection</h2>
+        <p class="theme-description">Join us for a vibrant celebration bringing together migrants, returnees, communities, partners and the public.</p>
+      </section>
 
-        /* DYNAMIC SCREEN LOCK */
-        function lockScreenSize() {
-            const viewport = document.getElementById('viewport');
-            if (viewport) {
-                const realHeight = window.innerHeight || document.documentElement.clientHeight;
-                viewport.style.height = realHeight + 'px';
-            }
-        }
+      <section class="activities-stage" id="activitiesStage" aria-label="Bazaar Activities">
+        <article class="activity-row" data-step="0">
+          <div class="white-badge-ring" aria-hidden="true">
+            <svg class="activity-icon-svg" viewBox="0 0 100 100" fill="none">
+              <g class="motion-bag">
+                <path d="M35 34V27C35 18.7 41.7 12 50 12C58.3 12 65 18.7 65 27V34" stroke="#002E99" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M23 34H77L82 82C82.4 85.4 79.8 88 76.4 88H23.6C20.2 88 17.6 85.4 18 82L23 34Z" fill="#E3EAF8" stroke="#002E99" stroke-width="6.5" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+          <p class="activity-caption">Discover local products &amp; businesses</p>
+        </article>
 
-        window.addEventListener('resize', lockScreenSize);
-        window.addEventListener('load', lockScreenSize);
-        lockScreenSize();
+        <article class="activity-row" data-step="1">
+          <div class="white-badge-ring" aria-hidden="true">
+            <svg class="activity-icon-svg" viewBox="0 0 100 100" fill="none">
+              <path d="M50 18C30.5 18 15 32.5 15 50.5C15 68.5 30.5 82 49 82C53.8 82 57.2 78.8 57.2 74.6C57.2 72.5 56.3 70.7 55 69.3C53.7 67.9 53 66.2 53 64.4C53 60.4 56.4 57.2 60.6 57.2H69C78.8 57.2 85 50.4 85 41.5C85 27.4 69.2 18 50 18Z" fill="#E3EAF8" stroke="#002E99" stroke-width="6" stroke-linejoin="round" />
+              <circle cx="33" cy="43" r="4.5" fill="#002E99" />
+              <circle cx="46" cy="31" r="4.5" fill="#F5A614" />
+              <circle cx="62" cy="33" r="4.5" fill="#1649B8" />
+              <circle cx="33" cy="59" r="4.5" fill="#E59608" />
+              <g class="motion-brush">
+                <path d="M78 21L55 51" stroke="#002E99" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M55 51C50.8 53.5 48.2 58.2 49 62.5C53.2 63 58 60 59.8 55.5L55 51Z" fill="#F5A614" stroke="#002E99" stroke-width="3.5" />
+              </g>
+            </svg>
+          </div>
+          <p class="activity-caption">Explore creativity, culture &amp; craftsmanship</p>
+        </article>
 
-        // Embedded Data Payload with Structured Date Parameters
-        const signageData = {
-          "display": {
-            "backgroundColor": "#dbe4f0",
-            "logoUrl": "Docs/IOM75logo.png",
-            "circleCount": 48,
-            "animationSpeed": 5.0
-          },
-          "announcement": {
-            "badge": "CAREER DEVELOPMENT CLINIC",
-            "titleLine1": "Boost Your Applications:",
-            "titleLine2": "CVs & Motivation Letters",
-            "sessions": [
-              {
-                "id": "s1",
-                "date": "Tuesday, 10 Nov",
-                "lang": "EN",
-                "year": 2026, "month": 10, "day": 10,
-                "startHour": 11, "startMin": 0,
-                "endHour": 12, "endMin": 30,
-                "time": "11:00 AM - 12:30 PM",
-                "location": "Addis Ababa Time (EAT)",
-                "qrCode": "Docs/Tomorrow at 11-00 AM .png"
-              },
-              {
-                "id": "s2",
-                "date": "Tuesday, 10 Nov",
-                "lang": "EN",
-                "year": 2026, "month": 10, "day": 10,
-                "startHour": 18, "startMin": 0,
-                "endHour": 19, "endMin": 30,
-                "time": "6:00 PM - 7:30 PM",
-                "location": "Addis Ababa Time (EAT)",
-                "qrCode": "Docs/Tomorrow at 6-00 PM.png"
-              },
-              {
-                "id": "s3",
-                "date": "Thursday, 12 Nov",
-                "lang": "FR",
-                "year": 2026, "month": 10, "day": 12,
-                "startHour": 14, "startMin": 0,
-                "endHour": 15, "endMin": 30,
-                "time": "2:00 PM - 3:30 PM",
-                "location": "Addis Ababa Time (EAT)",
-                "qrCode": "Docs/Thursday, November 12, 2-00 PM.png"
-              },
-              {
-                "id": "s4",
-                "date": "Thursday, 12 Nov",
-                "lang": "ES",
-                "year": 2026, "month": 10, "day": 12,
-                "startHour": 18, "startMin": 0,
-                "endHour": 19, "endMin": 30,
-                "time": "6:00 PM - 7:30 PM",
-                "location": "Addis Ababa Time (EAT)",
-                "qrCode": "Docs/Thursday, November 12, 6-00 PM.png"
+        <article class="activity-row" data-step="2">
+          <div class="white-badge-ring" aria-hidden="true">
+            <svg class="activity-icon-svg" viewBox="0 0 100 100" fill="none">
+              <path class="motion-steam-1" d="M35 37C32.5 32.5 37.5 28 35 23" stroke="#E59608" stroke-width="5.5" stroke-linecap="round" />
+              <path class="motion-steam-2" d="M50 34C47.5 29.5 52.5 25 50 20" stroke="#002E99" stroke-width="5.5" stroke-linecap="round" />
+              <path class="motion-steam-3" d="M65 37C62.5 32.5 67.5 28 65 23" stroke="#E59608" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M18 48H82C82 66.8 67.6 79 50 79C32.4 79 18 66.8 18 48Z" fill="#E3EAF8" stroke="#002E99" stroke-width="6.5" stroke-linejoin="round" />
+              <path d="M36 86H64" stroke="#002E99" stroke-width="6.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="activity-caption">Experience food and traditions</p>
+        </article>
+
+        <article class="activity-row" data-step="3">
+          <div class="white-badge-ring" aria-hidden="true">
+            <svg class="activity-icon-svg" viewBox="0 0 100 100" fill="none">
+              <g class="motion-people">
+                <circle cx="29" cy="40" r="9" fill="#E3EAF8" stroke="#1649B8" stroke-width="5.5" />
+                <path d="M14 74C14 65 20.5 58.5 29 58.5C34 58.5 38.2 60.6 40.8 64.2" stroke="#1649B8" stroke-width="5.5" stroke-linecap="round" />
+                <circle cx="71" cy="40" r="9" fill="#E3EAF8" stroke="#1649B8" stroke-width="5.5" />
+                <path d="M86 74C86 65 79.5 58.5 71 58.5C66 58.5 61.8 60.6 59.2 64.2" stroke="#1649B8" stroke-width="5.5" stroke-linecap="round" />
+                <circle cx="50" cy="35" r="11" fill="#F5A614" stroke="#002E99" stroke-width="5.5" />
+                <path d="M29 80C29 68.2 38.4 59.5 50 59.5C61.6 59.5 71 68.2 71 80" fill="#E3EAF8" stroke="#002E99" stroke-width="6" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+          <p class="activity-caption">Connect with people and inspiring stories</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Minimal Footer Bar with Pause/Play Control -->
+    <footer class="minimal-footer">
+      <button type="button" class="control-btn" id="togglePlayBtn" aria-pressed="false">Pause</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const rows = Array.from(document.querySelectorAll(".activity-row"));
+        const togglePlayBtn = document.getElementById("togglePlayBtn");
+
+        if (!rows.length) return;
+
+        /* Sequential reveal timeline:
+           0..3: reveal each activity one by one and highlight it
+           4: hold all four visible together
+           5: reset cleanly to start next loop */
+        let stepIndex = 0;
+        let isPaused = false;
+        let loopTimer = null;
+
+        function renderStep(step) {
+          if (step >= 0 && step < rows.length) {
+            rows.forEach((row, idx) => {
+              if (idx <= step) {
+                row.classList.add("is-revealed");
+              } else {
+                row.classList.remove("is-revealed");
               }
-            ],
-            "footer": "Don't miss out on this valuable learning opportunity!"
-          }
-        };
-
-        // Ambient Circles Web Component
-        class AmbientCircles extends HTMLElement {
-          constructor() {
-            super();
-            this.attachShadow({ mode: 'open' });
-            this.shadowRoot.innerHTML = `
-              <style>
-                :host { display: block; width: 100%; height: 100%; background-color: var(--bg-color, transparent); }
-                canvas { width: 100%; height: 100%; display: block; }
-              </style>
-              <canvas id="circleCanvas"></canvas>
-            `;
-            this.canvas = this.shadowRoot.getElementById('circleCanvas');
-            this.ctx = this.canvas.getContext('2d');
-            this.circles = [];
-            this.speedMultiplier = 5.0;
-          }
-
-          init(config, customWidth = window.innerWidth, customHeight = window.innerHeight, isCard = false) {
-            if (!this.canvas) return;
-            this.canvas.width = customWidth;
-            this.canvas.height = customHeight;
-
-            if (config.backgroundColor && !isCard) {
-              this.style.setProperty('--bg-color', config.backgroundColor);
-            } else {
-              this.style.setProperty('--bg-color', 'transparent');
-            }
-            this.speedMultiplier = config.animationSpeed || 5.0;
-
-            const baseColors = isCard 
-              ? [{ r: 180, g: 205, b: 245 }, { r: 210, g: 228, b: 255 }]
-              : [{ r: 160, g: 190, b: 240 }, { r: 190, g: 215, b: 250 }];
-
-            const count = config.circleCount || (isCard ? 54 : 48);
-            this.circles = [];
-
-            const cols = isCard ? 9 : 6;
-            const rows = Math.ceil(count / cols);
-            const cellW = customWidth / cols;
-            const cellH = customHeight / rows;
-
-            for (let i = 0; i < count; i++) {
-              const selectedColor = baseColors[i % baseColors.length];
-              const alpha = isCard ? (0.03 + Math.random() * 0.06).toFixed(2) : (0.06 + Math.random() * 0.12).toFixed(2);
-              const minR = isCard ? 15 : (customWidth / 8);
-              const maxR = isCard ? 50 : (customWidth / 4);
-
-              const row = Math.floor(i / cols);
-              const col = i % cols;
-              const posX = (col * cellW) + (Math.random() * cellW);
-              const posY = (row * cellH) + (Math.random() * cellH);
-
-              this.circles.push({
-                x: posX, y: posY,
-                baseRadius: minR + Math.random() * (maxR - minR),
-                radius: 0,
-                color: `rgba(${selectedColor.r}, ${selectedColor.g}, ${selectedColor.b}, ${alpha})`,
-                vx: (Math.random() - 0.5) * this.speedMultiplier,
-                vy: (Math.random() - 0.5) * this.speedMultiplier,
-                scaleAngle: Math.random() * Math.PI * 2,
-                scaleSpeed: 0.01 + Math.random() * 0.02
-              });
-            }
-            this.animate();
-          }
-
-          animate() {
-            if (!this.ctx || !this.canvas) return;
-            const w = this.canvas.width;
-            const h = this.canvas.height;
-            
-            this.ctx.clearRect(0, 0, w, h);
-            this.ctx.globalCompositeOperation = 'multiply';
-
-            this.circles.forEach(c => {
-              c.x += c.vx;
-              c.y += c.vy;
-              if (c.x < -100 || c.x > w + 100) c.vx *= -1;
-              if (c.y < -100 || c.y > h + 100) c.vy *= -1;
-
-              c.scaleAngle += c.scaleSpeed;
-              c.radius = c.baseRadius * (0.8 + Math.sin(c.scaleAngle) * 0.2);
-
-              this.ctx.beginPath();
-              this.ctx.fillStyle = c.color;
-              this.ctx.arc(c.x, c.y, c.radius, 0, Math.PI * 2);
-              this.ctx.fill();
+              row.classList.toggle("is-focused", idx === step);
             });
-
-            requestAnimationFrame(() => this.animate());
-          }
-        }
-        if (!customElements.get('ambient-circles')) {
-          customElements.define('ambient-circles', AmbientCircles);
-        }
-
-        function padZero(num) {
-          return num < 10 ? '0' + num : num;
-        }
-
-        // Find the index of the next upcoming or currently live session strictly restricted to Today (Nov 10)
-        function getNextTodaySessionIndex() {
-          const now = new Date();
-          const sessions = signageData.announcement.sessions;
-          for (let i = 0; i < sessions.length; i++) {
-            const s = sessions[i];
-            const isToday = (now.getDate() === s.day && now.getMonth() === s.month && now.getFullYear() === s.year);
-            const targetEnd = new Date(s.year, s.month, s.day, s.endHour, s.endMin, 0);
-            if (isToday && targetEnd - now > 0) {
-              return i;
-            }
-          }
-          return -1;
-        }
-
-        // Check if card frame should pulse (only for today's active/next session)
-        function isCardActive(s, index) {
-          const now = new Date();
-          const targetEnd = new Date(s.year, s.month, s.day, s.endHour, s.endMin, 0);
-          const isToday = (now.getDate() === s.day && now.getMonth() === s.month && now.getFullYear() === s.year);
-          return isToday && (targetEnd - now > 0) && (index === getNextTodaySessionIndex());
-        }
-
-        // Badge & Countdown logic: Tag updated to "Next Session" for today's upcoming slot
-        function getSessionBadgeHTML(s, index) {
-          const now = new Date();
-          const targetStart = new Date(s.year, s.month, s.day, s.startHour, s.startMin, 0);
-          const targetEnd = new Date(s.year, s.month, s.day, s.endHour, s.endMin, 0);
-
-          const diffStart = targetStart - now;
-          const diffEnd = targetEnd - now;
-          const nextTodayIdx = getNextTodaySessionIndex();
-          const isNextTodaySession = (index === nextTodayIdx);
-          const isToday = (now.getDate() === s.day && now.getMonth() === s.month && now.getFullYear() === s.year);
-
-          if (diffStart <= 0 && diffEnd > 0) {
-            return `<span class="badge-live-pulse bg-orange-500 text-white font-black text-[1.3vh] px-2.5 py-0.5 rounded uppercase tracking-wider shadow-md inline-block my-0.5">● LIVE NOW</span>`;
-          } else if (diffEnd <= 0 && isToday) {
-            return `<span class="bg-slate-600 text-slate-300 font-semibold text-[1.3vh] px-2.5 py-0.5 rounded uppercase tracking-wider inline-block my-0.5">Ended</span>`;
-          } else if (isNextTodaySession && diffStart > 0) {
-            // "Next Session" Tag with countdown timer strictly for today's upcoming session
-            const hrs = Math.floor(diffStart / (1000 * 60 * 60));
-            const mins = Math.floor((diffStart % (1000 * 60 * 60)) / (1000 * 60));
-            const secs = Math.floor((diffStart % (1000 * 60)) / 1000);
-
-            return `<div class="flex items-center space-x-2 my-0.5">
-              <span class="bg-emerald-600 text-white font-extrabold text-[1.2vh] px-2 py-0.5 rounded uppercase tracking-wider shadow-sm shrink-0">Next Session</span>
-              <span class="text-orange-500 font-extrabold text-[1.3vh] tracking-wide whitespace-nowrap">Starts in ${padZero(hrs)}h ${padZero(mins)}m ${padZero(secs)}s</span>
-            </div>`;
+          } else if (step === rows.length) {
+            /* Hold all four activities revealed together */
+            rows.forEach((row) => {
+              row.classList.add("is-revealed");
+              row.classList.remove("is-focused");
+            });
           } else {
-            if (isToday) {
-              return `<span class="bg-emerald-600 text-white font-extrabold text-[1.3vh] px-2.5 py-0.5 rounded uppercase tracking-wider shadow-sm inline-block my-0.5">Next Session</span>`;
-            } else {
-              return `<span class="bg-slate-500 text-white font-bold text-[1.3vh] px-2.5 py-0.5 rounded uppercase tracking-wider shadow-sm inline-block my-0.5">Upcoming</span>`;
-            }
-          }
-        }
-
-        // Render Poster Content
-        function renderSignage() {
-          try {
-            lockScreenSize();
-            const data = signageData;
-            
-            const mainBg = document.getElementById('main-ambient');
-            if (mainBg && data.display) {
-              mainBg.init({ ...data.display, animationSpeed: 5.0 }, window.innerWidth, window.innerHeight, false);
-            }
-
-            const appContainer = document.getElementById('poster-app');
-            const item = data.announcement;
-
-            if (item && appContainer) {
-              let sessionsHTML = item.sessions.map((s, index) => {
-                const encodedQr = s.qrCode ? encodeURI(s.qrCode) : '';
-                const qrContent = s.qrCode 
-                  ? `<img src="${encodedQr}" alt="QR Code" class="w-full h-full object-contain p-1" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'text-slate-700 font-semibold text-center text-[1.1vh]\\'>Scan QR</span>';">` 
-                  : `<span class="text-slate-800 font-normal text-xl">QR code Here</span>`;
-
-                const cardClass = isCardActive(s, index) ? "session-card today-card" : "session-card";
-
-                return `
-                  <div class="${cardClass}" id="session-card-${index}">
-                      <div class="session-card-bg">
-                          <ambient-circles class="card-ambient"></ambient-circles>
-                      </div>
-                      <div class="session-card-content flex flex-col justify-center pl-4">
-                          <div class="flex items-center space-x-3 mb-1">
-                              <h3 class="text-[2.2vh] font-extrabold text-slate-900 tracking-tight">
-                                  ${s.date}
-                              </h3>
-                              <span class="bg-brand-navy text-amber-400 font-extrabold text-[1.5vh] px-3 py-1 rounded-lg tracking-wide shadow-sm">
-                                  ${s.lang}
-                              </span>
-                          </div>
-                          <div id="badge-container-${s.id}">
-                              ${getSessionBadgeHTML(s, index)}
-                          </div>
-                          <p class="text-[1.6vh] text-slate-800 font-semibold mb-0.5 mt-0.5">
-                              ${s.time}
-                          </p>
-                          <p class="text-[1.5vh] text-slate-700 font-medium">
-                              ${s.location}
-                          </p>
-                      </div>
-
-                      <div class="session-card-content flex flex-col items-center space-y-1 pr-1">
-                          <div class="w-[9vh] h-[9vh] bg-white/95 rounded-xl flex items-center justify-center text-slate-800 shadow-sm border border-slate-300 overflow-hidden">
-                              ${qrContent}
-                          </div>
-                          <span class="text-slate-700 text-[1.3vh] font-normal">Registration link</span>
-                      </div>
-                  </div>
-                `;
-              }).join('');
-
-              const logoSectionHTML = data.display.logoUrl 
-                ? `<img src="${encodeURI(data.display.logoUrl)}" class="h-[6vh] w-auto object-contain" alt="IOM Logo" onerror="this.onerror=null; this.outerHTML='<div class=\\'flex items-center space-x-2\\'><span class=\\'text-[2.5vh] font-extrabold brand-navy\\'>IOM</span></div>';">`
-                : `<div class="flex items-center space-x-4">
-                    <div class="flex items-center space-x-2">
-                        <div class="w-10 h-10 border-2 border-brand-navy rounded-full flex items-center justify-center p-1">
-                            <svg class="w-full h-full fill-current brand-navy" viewBox="0 0 24 24">
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                            </svg>
-                        </div>
-                        <div class="flex flex-col leading-none">
-                            <span class="text-[2.5vh] font-extrabold brand-navy tracking-widest">IOM</span>
-                            <span class="text-[1vh] font-bold brand-navy tracking-wider mt-0.5">UN MIGRATION</span>
-                        </div>
-                    </div>
-                   </div>`;
-
-              appContainer.innerHTML = `
-                <div class="w-full flex flex-col">
-                    <div class="w-full flex items-center justify-between mb-2">
-                        <div class="bg-brand-navy px-6 py-2.5 w-[55%] shadow-sm">
-                            <h1 class="text-white text-[1.6vh] font-bold tracking-wider uppercase font-sans">
-                                ${item.badge}
-                            </h1>
-                        </div>
-                        ${logoSectionHTML}
-                    </div>
-
-                    <div class="mb-2">
-                        <h2 class="text-[2.3vh] font-semibold brand-navy tracking-tight mb-0.5">
-                            ${item.titleLine1}
-                        </h2>
-                        <h1 class="text-[3.2vh] font-black brand-navy tracking-tight">
-                            ${item.titleLine2}
-                        </h1>
-                    </div>
-
-                    <div class="flex flex-col space-y-1.5">
-                        ${sessionsHTML}
-                    </div>
-                </div>
-
-                <div class="pt-1">
-                    <p class="text-[4.2vh] font-black brand-navy tracking-tight leading-tight uppercase">
-                        ${item.footer}
-                    </p>
-                </div>
-              `;
-
-              setTimeout(() => {
-                document.querySelectorAll('.session-card').forEach((card) => {
-                  const cardAmbient = card.querySelector('.card-ambient');
-                  if (cardAmbient && typeof cardAmbient.init === 'function') {
-                    cardAmbient.init({
-                      circleCount: 54,
-                      animationSpeed: 5.0
-                    }, card.offsetWidth, card.offsetHeight, true);
-                  }
-                });
-              }, 50);
-            }
-          } catch (err) {
-            console.error("Render error caught safely:", err);
-          }
-        }
-
-        window.addEventListener('load', renderSignage);
-        window.addEventListener('resize', renderSignage);
-        renderSignage();
-
-        // Real-time state ticker (updates countdown & badge states every second)
-        setInterval(() => {
-          try {
-            signageData.announcement.sessions.forEach((s, idx) => {
-              const badgeEl = document.getElementById(`badge-container-${s.id}`);
-              if (badgeEl) {
-                badgeEl.innerHTML = getSessionBadgeHTML(s, idx);
-              }
-              const cardEl = document.getElementById(`session-card-${idx}`);
-              if (cardEl) {
-                if (isCardActive(s, idx)) {
-                  cardEl.classList.add("today-card");
-                } else {
-                  cardEl.classList.remove("today-card");
-                }
-              }
+            /* Clear before starting next cycle */
+            rows.forEach((row) => {
+              row.classList.remove("is-revealed", "is-focused");
             });
-          } catch (e) {}
-        }, 1000);
-    </script>
+          }
+        }
+
+        function scheduleNext() {
+          if (isPaused) return;
+          let delayMs = 1500;
+          if (stepIndex === rows.length) {
+            delayMs = 2400;
+          } else if (stepIndex > rows.length) {
+            delayMs = 450;
+          }
+
+          loopTimer = window.setTimeout(function () {
+            stepIndex += 1;
+            if (stepIndex > rows.length + 1) {
+              stepIndex = 0;
+            }
+            renderStep(stepIndex);
+            scheduleNext();
+          }, delayMs);
+        }
+
+        if (togglePlayBtn) {
+          togglePlayBtn.addEventListener("click", function () {
+            isPaused = !isPaused;
+            togglePlayBtn.textContent = isPaused ? "Play" : "Pause";
+            togglePlayBtn.setAttribute("aria-pressed", String(isPaused));
+            togglePlayBtn.classList.toggle("is-paused", isPaused);
+
+            if (isPaused) {
+              window.clearTimeout(loopTimer);
+            } else {
+              scheduleNext();
+            }
+          });
+        }
+
+        renderStep(0);
+        scheduleNext();
+      } catch (err) {
+        /* Fallback: ensure all four activities are visible if scripting is restricted */
+        document.querySelectorAll(".activity-row").forEach((row) => {
+          row.classList.add("is-revealed");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
