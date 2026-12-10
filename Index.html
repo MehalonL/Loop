@@ -13,8 +13,9 @@
       --bg-black: #000000;
       --bg-canvas: #F6F7FA;
       --royal-blue: #002E99;
+      --royal-deep: #001F6B;
       --royal-mid: #1649B8;
-      --royal-tint: #E3EAF8;
+      --royal-tint: #DCE6FA;
       --amber-gold: #F5A614;
       --amber-warm: #E59608;
       --surface-white: #FFFFFF;
@@ -53,7 +54,7 @@
       flex-direction: column;
     }
 
-    /* Subtle solid diagonal geometric ribbons with zero gradients or dots */
+    /* Full-screen animated diagonal bands sweeping across the entire 9:16 canvas */
     .ambient-backdrop {
       position: absolute;
       inset: 0;
@@ -63,49 +64,54 @@
       pointer-events: none;
     }
 
-    @keyframes diagonalSweepLeft {
-      0%, 100% {
-        transform: translate3d(-3%, -1%, 0) skewY(-18deg);
+    @keyframes diagonalFlowDown {
+      0% {
+        transform: translate3d(-12%, -14%, 0);
       }
       50% {
-        transform: translate3d(3%, 1%, 0) skewY(-18deg);
+        transform: translate3d(12%, 14%, 0);
+      }
+      100% {
+        transform: translate3d(-12%, -14%, 0);
       }
     }
 
-    @keyframes diagonalSweepRight {
-      0%, 100% {
-        transform: translate3d(3%, 1%, 0) skewY(-18deg);
+    @keyframes diagonalFlowUp {
+      0% {
+        transform: translate3d(12%, 12%, 0);
       }
       50% {
-        transform: translate3d(-3%, -1%, 0) skewY(-18deg);
+        transform: translate3d(-12%, -12%, 0);
+      }
+      100% {
+        transform: translate3d(12%, 12%, 0);
       }
     }
 
-    .bg-band-a {
-      animation: diagonalSweepLeft 16s ease-in-out infinite;
+    .bg-stream-primary {
+      animation: diagonalFlowDown 18s ease-in-out infinite;
     }
 
-    .bg-band-b {
-      animation: diagonalSweepRight 20s ease-in-out infinite;
+    .bg-stream-secondary {
+      animation: diagonalFlowUp 22s ease-in-out infinite;
     }
 
-    /* Pinned Top Header with crisp solid edge and zero feathering */
+    /* Pinned Top Header with crisp transparent pass-through for background bands */
     .pinned-top-header {
       position: relative;
       z-index: 10;
       flex-shrink: 0;
       width: 100%;
-      padding: 2.6% 5% 2%;
-      background-color: var(--bg-canvas);
-      border-bottom: 0.25vh solid var(--royal-tint);
+      padding: 2.5% 4.5% 1.6%;
+      background-color: transparent;
       display: flex;
       flex-direction: column;
-      gap: 1.3vh;
+      gap: 1.4vh;
     }
 
     .slice-header {
       width: 100%;
-      padding: 0.4vh 1% 0.5vh;
+      padding: 0.2vh 0.5% 0.3vh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -113,14 +119,14 @@
     }
 
     .imd-top-bar {
-      width: 96%;
-      padding: 0.7vh 2%;
+      width: 100%;
+      padding: 0.8vh 2%;
       background-color: var(--royal-blue);
       color: var(--surface-white);
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.7rem, 1.38vh, 1.05rem);
-      font-weight: 700;
-      letter-spacing: 0.22em;
+      font-size: clamp(0.75rem, 1.48vh, 1.12rem);
+      font-weight: 800;
+      letter-spacing: 0.21em;
       text-transform: uppercase;
       line-height: 1.25;
     }
@@ -137,17 +143,17 @@
     .title-line {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(1.85rem, 4.35vh, 3.3rem);
+      font-size: clamp(1.9rem, 4.4vh, 3.35rem);
       font-weight: 800;
-      line-height: 0.96;
+      line-height: 0.95;
       letter-spacing: 0.01em;
       color: var(--royal-blue);
       text-transform: uppercase;
     }
 
     .title-line--journey {
-      margin-top: 0.14vh;
-      font-size: clamp(2.1rem, 5.1vh, 3.85rem);
+      margin-top: 0.12vh;
+      font-size: clamp(2.15rem, 5.15vh, 3.9rem);
       font-weight: 900;
       line-height: 0.88;
       letter-spacing: -0.03em;
@@ -176,7 +182,7 @@
 
     .bazaar-script-text {
       font-family: "Caveat", cursive;
-      font-size: clamp(3.2rem, 7.5vh, 5.6rem);
+      font-size: clamp(3.25rem, 7.6vh, 5.7rem);
       font-weight: 700;
       line-height: 0.82;
       letter-spacing: 0.01em;
@@ -206,34 +212,69 @@
       animation: sweepUnderline 7.5s ease-in-out infinite;
     }
 
-    /* Solid Amber Date & Venue Bar */
+    /* High-Hierarchy Date & Venue Lockup */
     .slice-schedule {
       width: 100%;
-      padding: 1.4vh 2.5%;
       background-color: var(--amber-gold);
+      border-top: 0.45vh solid var(--royal-blue);
+      border-bottom: 0.45vh solid var(--royal-blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      overflow: hidden;
+    }
+
+    .schedule-date-row {
+      width: 100%;
+      padding: 1.15vh 3% 0.95vh;
+      background-color: var(--amber-gold);
     }
 
     .schedule-date-line {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.84rem, 1.7vh, 1.3rem);
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: clamp(1.05rem, 2.28vh, 1.75rem);
+      font-weight: 900;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--royal-blue);
-      line-height: 1.25;
+      color: var(--royal-deep);
+      line-height: 1.18;
+    }
+
+    .schedule-meta-row {
+      width: 100%;
+      padding: 0.85vh 3%;
+      background-color: var(--royal-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6vh 1.8%;
+    }
+
+    .schedule-time-pill {
+      display: inline-block;
+      padding: 0.25vh 1.4%;
+      background-color: var(--amber-gold);
+      color: var(--royal-deep);
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(0.84rem, 1.75vh, 1.35rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.2;
     }
 
     .schedule-venue-line {
-      margin: 0.35vh 0 0;
+      margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.78rem, 1.55vh, 1.18rem);
+      font-size: clamp(0.9rem, 1.88vh, 1.45rem);
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--royal-blue);
-      line-height: 1.25;
+      color: var(--surface-white);
+      line-height: 1.2;
     }
 
     /* Main Content Stage: Theme + One-by-One Sequential Activities */
@@ -245,12 +286,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 2.2vh 0 0;
+      padding: 0.6vh 0 0;
     }
 
     .slice-theme {
       width: 100%;
-      padding: 0.6vh 6% 1.6vh;
+      padding: 0.5vh 5.5% 1.4vh;
       text-align: center;
       flex-shrink: 0;
     }
@@ -258,44 +299,55 @@
     .theme-title {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(1.26rem, 2.65vh, 2.05rem);
+      font-size: clamp(1.28rem, 2.68vh, 2.08rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.18;
       color: var(--royal-blue);
     }
 
     .theme-description {
-      margin: 1vh auto 0;
-      max-width: 92%;
+      margin: 0.85vh auto 0;
+      max-width: 94%;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.92rem, 1.9vh, 1.45rem);
-      font-weight: 500;
-      line-height: 1.42;
+      font-size: clamp(0.92rem, 1.88vh, 1.42rem);
+      font-weight: 600;
+      line-height: 1.38;
       color: var(--royal-blue);
     }
 
-    /* Solid Royal-Blue Activities Stage where items reveal one by one */
+    /* Solid Royal-Blue Activities Stage with full-screen diagonal overlay motion */
     .activities-stage {
       position: relative;
       width: 100%;
       flex: 1 1 auto;
       background-color: var(--royal-blue);
-      padding: 3vh 7%;
+      padding: 2.8vh 5.5% 3.2vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 2.2vh;
+      justify-content: space-evenly;
+      gap: 1.6vh;
       overflow: hidden;
+    }
+
+    /* Continuation of diagonal moving bands across the lower royal-blue canvas */
+    .activities-backdrop-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
     }
 
     .activity-row {
       position: relative;
+      z-index: 2;
       width: 100%;
       display: flex;
       align-items: center;
       gap: 4.5%;
-      padding: 1.3vh 3%;
-      border-left: 0.45vh solid transparent;
+      padding: 1.25vh 3%;
+      border-left: 0.55vh solid transparent;
       opacity: 0;
       transform: translate3d(-4%, 0, 0);
       transition:
@@ -312,15 +364,15 @@
 
     .activity-row.is-focused {
       border-left-color: var(--amber-gold);
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: rgba(255, 255, 255, 0.1);
       transform: translate3d(1.2%, 0, 0);
     }
 
     .white-badge-ring {
       position: relative;
       flex-shrink: 0;
-      width: 8.2vh;
-      height: 8.2vh;
+      width: 8.6vh;
+      height: 8.6vh;
       border-radius: 50%;
       background-color: var(--surface-white);
       display: flex;
@@ -336,9 +388,9 @@
     .white-badge-ring::before {
       content: "";
       position: absolute;
-      inset: -0.4vh;
+      inset: -0.45vh;
       border-radius: 50%;
-      border: 0.22vh dashed rgba(245, 166, 20, 0.82);
+      border: 0.24vh dashed rgba(245, 166, 20, 0.88);
       animation: badgeHaloRotate 14s linear infinite;
     }
 
@@ -422,72 +474,38 @@
       animation: peoplePulse 3.6s ease-in-out infinite;
     }
 
+    /* Large, bold two-line activity descriptions */
     .activity-caption {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.95rem, 2.02vh, 1.52rem);
-      font-weight: 600;
-      line-height: 1.32;
+      font-size: clamp(1.18rem, 2.55vh, 1.95rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
       color: var(--surface-white);
     }
 
     .activity-row.is-focused .activity-caption {
       color: var(--amber-gold);
     }
-
-    /* Minimal solid footer control bar with zero feathering, gradients, or dots */
-    .minimal-footer {
-      position: relative;
-      z-index: 10;
-      flex-shrink: 0;
-      width: 100%;
-      padding: 0.9vh 5% 1.1vh;
-      background-color: var(--royal-blue);
-      border-top: 0.18vh solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .control-btn {
-      appearance: none;
-      border: 0.16vh solid rgba(255, 255, 255, 0.45);
-      background-color: transparent;
-      color: var(--surface-white);
-      border-radius: 999px;
-      padding: 0.48vh 2.4vw;
-      font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.7rem, 1.28vh, 0.95rem);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .control-btn:hover,
-    .control-btn:focus-visible {
-      outline: none;
-      border-color: var(--amber-gold);
-      color: var(--amber-gold);
-    }
-
-    .control-btn.is-paused {
-      background-color: var(--amber-gold);
-      border-color: var(--amber-gold);
-      color: var(--royal-blue);
-    }
   </style>
 </head>
 <body>
   <div class="display-container" aria-label="International Migrants Day 2026: Beyond the Journey Bazaar">
-    <!-- Subtle Solid Diagonal Geometric Bands (zero gradients, zero dots) -->
+    <!-- Full-Screen Animated Diagonal Bands across Upper Light Canvas -->
     <svg class="ambient-backdrop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <rect class="bg-band-a" x="-25" y="34" width="150" height="12" fill="#E3EAF8" fill-opacity="0.45" />
-      <rect class="bg-band-b" x="-25" y="54" width="150" height="10" fill="#E3EAF8" fill-opacity="0.32" />
+      <g class="bg-stream-primary">
+        <polygon points="-40,12 140,-24 140,-10 -40,26" fill="#DCE6FA" fill-opacity="0.72" />
+        <polygon points="-40,42 140,6 140,22 -40,58" fill="#DCE6FA" fill-opacity="0.6" />
+        <polygon points="-40,74 140,38 140,52 -40,88" fill="#DCE6FA" fill-opacity="0.65" />
+      </g>
+      <g class="bg-stream-secondary">
+        <polygon points="-40,28 140,-8 140,0 -40,36" fill="#FFFFFF" fill-opacity="0.88" />
+        <polygon points="-40,60 140,24 140,33 -40,69" fill="#FFFFFF" fill-opacity="0.82" />
+      </g>
     </svg>
 
-    <!-- Pinned Top Header with crisp solid edge -->
+    <!-- Pinned Top Header with Strong Visual Hierarchy -->
     <div class="pinned-top-header">
       <header class="slice-header">
         <div class="imd-top-bar">INTERNATIONAL MIGRANTS DAY 2026</div>
@@ -510,9 +528,15 @@
         </div>
       </header>
 
+      <!-- High-Contrast Date, Time & Venue Lockup -->
       <section class="slice-schedule" aria-label="Event Date and Venue">
-        <p class="schedule-date-line">SATURDAY, 12 DECEMBER 2026</p>
-        <p class="schedule-venue-line">STARTING FROM 10:30 | NAFLET HOTEL, ARADA PARK</p>
+        <div class="schedule-date-row">
+          <p class="schedule-date-line">SATURDAY, 12 DECEMBER 2026</p>
+        </div>
+        <div class="schedule-meta-row">
+          <span class="schedule-time-pill">FROM 10:30</span>
+          <p class="schedule-venue-line">NAFLET HOTEL, ARADA PARK</p>
+        </div>
       </section>
     </div>
 
@@ -524,6 +548,19 @@
       </section>
 
       <section class="activities-stage" id="activitiesStage" aria-label="Bazaar Activities">
+        <!-- Full-Screen Animated Diagonal Bands across Lower Royal-Blue Canvas -->
+        <svg class="activities-backdrop-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <g class="bg-stream-primary">
+            <polygon points="-40,18 140,-28 140,-12 -40,34" fill="#1649B8" fill-opacity="0.48" />
+            <polygon points="-40,56 140,10 140,28 -40,74" fill="#1649B8" fill-opacity="0.42" />
+            <polygon points="-40,94 140,48 140,64 -40,110" fill="#1649B8" fill-opacity="0.45" />
+          </g>
+          <g class="bg-stream-secondary">
+            <polygon points="-40,38 140,-8 140,2 -40,48" fill="#FFFFFF" fill-opacity="0.06" />
+            <polygon points="-40,78 140,32 140,42 -40,88" fill="#FFFFFF" fill-opacity="0.06" />
+          </g>
+        </svg>
+
         <article class="activity-row" data-step="0">
           <div class="white-badge-ring" aria-hidden="true">
             <svg class="activity-icon-svg" viewBox="0 0 100 100" fill="none">
@@ -533,7 +570,7 @@
               </g>
             </svg>
           </div>
-          <p class="activity-caption">Discover local products &amp; businesses</p>
+          <p class="activity-caption">Discover local<br />products &amp; businesses</p>
         </article>
 
         <article class="activity-row" data-step="1">
@@ -550,7 +587,7 @@
               </g>
             </svg>
           </div>
-          <p class="activity-caption">Explore creativity, culture &amp; craftsmanship</p>
+          <p class="activity-caption">Explore creativity,<br />culture &amp; craftsmanship</p>
         </article>
 
         <article class="activity-row" data-step="2">
@@ -563,7 +600,7 @@
               <path d="M36 86H64" stroke="#002E99" stroke-width="6.5" stroke-linecap="round" />
             </svg>
           </div>
-          <p class="activity-caption">Experience food and traditions</p>
+          <p class="activity-caption">Experience<br />food and traditions</p>
         </article>
 
         <article class="activity-row" data-step="3">
@@ -579,23 +616,16 @@
               </g>
             </svg>
           </div>
-          <p class="activity-caption">Connect with people and inspiring stories</p>
+          <p class="activity-caption">Connect with people<br />and inspiring stories</p>
         </article>
       </section>
     </main>
-
-    <!-- Minimal Footer Bar with Pause/Play Control -->
-    <footer class="minimal-footer">
-      <button type="button" class="control-btn" id="togglePlayBtn" aria-pressed="false">Pause</button>
-    </footer>
   </div>
 
   <script>
     (function () {
       try {
         const rows = Array.from(document.querySelectorAll(".activity-row"));
-        const togglePlayBtn = document.getElementById("togglePlayBtn");
-
         if (!rows.length) return;
 
         /* Sequential reveal timeline:
@@ -603,8 +633,6 @@
            4: hold all four visible together
            5: reset cleanly to start next loop */
         let stepIndex = 0;
-        let isPaused = false;
-        let loopTimer = null;
 
         function renderStep(step) {
           if (step >= 0 && step < rows.length) {
@@ -631,15 +659,14 @@
         }
 
         function scheduleNext() {
-          if (isPaused) return;
-          let delayMs = 1500;
+          let delayMs = 1550;
           if (stepIndex === rows.length) {
-            delayMs = 2400;
+            delayMs = 2500;
           } else if (stepIndex > rows.length) {
             delayMs = 450;
           }
 
-          loopTimer = window.setTimeout(function () {
+          window.setTimeout(function () {
             stepIndex += 1;
             if (stepIndex > rows.length + 1) {
               stepIndex = 0;
@@ -647,21 +674,6 @@
             renderStep(stepIndex);
             scheduleNext();
           }, delayMs);
-        }
-
-        if (togglePlayBtn) {
-          togglePlayBtn.addEventListener("click", function () {
-            isPaused = !isPaused;
-            togglePlayBtn.textContent = isPaused ? "Play" : "Pause";
-            togglePlayBtn.setAttribute("aria-pressed", String(isPaused));
-            togglePlayBtn.classList.toggle("is-paused", isPaused);
-
-            if (isPaused) {
-              window.clearTimeout(loopTimer);
-            } else {
-              scheduleNext();
-            }
-          });
         }
 
         renderStep(0);
