@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +10,7 @@
   <style>
     /* Theme color tokens and palette variables */
     :root {
-      --bg-surround: #0B0F19;
+      --bg-surround: #000000;
       --bg-canvas: #FBFBFD;
       --bg-ivory: #FDFBF7;
       --iom-blue: #002E99;
@@ -35,8 +34,8 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      background-color: var(--bg-surround);
+      min-height: 100vh;
+      background: #000000;
       color: var(--iom-blue);
       font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       display: flex;
@@ -45,36 +44,74 @@
       overflow: hidden;
     }
 
-    /* Locked 9:16 portrait display container scaling cleanly across viewports */
+    /* Locked 9:16 portrait display container with container query units */
     .display-container {
       width: min(100vw, calc(100vh * 9 / 16));
       height: min(100vh, calc(100vw * 16 / 9));
       aspect-ratio: 9 / 16;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-ivory) 54%, var(--bg-canvas) 100%);
+      box-sizing: border-box;
+      background: #FBFBFD;
+      container-type: size;
       user-select: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      align-items: center;
-      padding: 1.5vh 0 1.6vh;
-      gap: 0.45vh;
     }
 
-    /* Soft ambient radial highlight behind centered firework and hero typography */
-    .ambient-glow {
+    /* Continuous full-screen ambient aurora gradient waves to refresh every background pixel */
+    @keyframes auroraDriftA {
+      0%, 100% {
+        transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1.06);
+      }
+      33% {
+        transform: translate3d(6%, 3%, 0) rotate(4deg) scale(1.12);
+      }
+      66% {
+        transform: translate3d(-3%, 6%, 0) rotate(-3deg) scale(1.08);
+      }
+    }
+
+    @keyframes auroraDriftB {
+      0%, 100% {
+        transform: translate3d(5%, 5%, 0) rotate(0deg) scale(1.08);
+      }
+      50% {
+        transform: translate3d(-6%, -5%, 0) rotate(-5deg) scale(1.14);
+      }
+    }
+
+    .ambient-aurora-layer {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 37%, rgba(245, 166, 20, 0.18) 0%, rgba(123, 150, 212, 0.1) 44%, rgba(251, 251, 253, 0) 76%);
+        radial-gradient(ellipse 68% 46% at 24% 20%, rgba(123, 150, 212, 0.2) 0%, rgba(251, 251, 253, 0) 70%),
+        radial-gradient(ellipse 72% 48% at 78% 36%, rgba(245, 166, 20, 0.22) 0%, rgba(251, 251, 253, 0) 72%),
+        radial-gradient(ellipse 75% 50% at 32% 78%, rgba(123, 150, 212, 0.18) 0%, rgba(251, 251, 253, 0) 72%),
+        radial-gradient(ellipse 64% 44% at 76% 86%, rgba(245, 184, 46, 0.18) 0%, rgba(251, 251, 253, 0) 70%);
+      animation: auroraDriftA 22s ease-in-out infinite;
     }
 
-    /* Full-bleed responsive HTML5 Canvas for centered firework burst and sparkles */
+    .ambient-ribbon-layer {
+      position: absolute;
+      inset: -15%;
+      width: 130%;
+      height: 130%;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(125deg,
+          rgba(251, 251, 253, 0) 15%,
+          rgba(123, 150, 212, 0.11) 34%,
+          rgba(245, 166, 20, 0.13) 52%,
+          rgba(123, 150, 212, 0.09) 70%,
+          rgba(251, 251, 253, 0) 88%);
+      animation: auroraDriftB 28s ease-in-out infinite;
+    }
+
+    /* Full-bleed responsive HTML5 Canvas for light ribbons, bokeh orbs, and multi-zone fireworks */
     .celebration-canvas {
       position: absolute;
       inset: 0;
@@ -85,7 +122,44 @@
       display: block;
     }
 
-    /* Top logo placeholder slot with automatic image fallback */
+    /* Imperceptible LED/OLED burn-in protection micro-orbit on foreground content layer */
+    @keyframes pixelShiftMicroOrbit {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0);
+      }
+      16% {
+        transform: translate3d(3px, -2px, 0);
+      }
+      33% {
+        transform: translate3d(4px, 2px, 0);
+      }
+      50% {
+        transform: translate3d(0px, 4px, 0);
+      }
+      66% {
+        transform: translate3d(-4px, 2px, 0);
+      }
+      83% {
+        transform: translate3d(-3px, -3px, 0);
+      }
+    }
+
+    .foreground-safe-stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      padding: 1.5cqh 0 1.6cqh;
+      gap: 0.45cqh;
+      will-change: transform;
+      animation: pixelShiftMicroOrbit 48s ease-in-out infinite;
+    }
+
+    /* Top logo slot with automatic dashed-box fallback when IOM75logo.png is absent */
     .brand-header {
       position: relative;
       z-index: 10;
@@ -102,23 +176,23 @@
         transform: translate3d(0, 0, 0) scale(1);
       }
       50% {
-        transform: translate3d(0, -0.22vh, 0) scale(1.022);
+        transform: translate3d(0, -0.22cqh, 0) scale(1.022);
       }
     }
 
     .logo-slot {
       position: relative;
-      width: 60%;
+      width: 62%;
       max-width: 92%;
-      height: 4.8vh;
+      height: 5.2cqh;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 1.1vh;
+      border-radius: 1.1cqh;
       background-color: rgba(251, 251, 253, 0.94);
-      border: 0.18vh dashed rgba(0, 46, 153, 0.45);
-      padding: 0.25vh 2.5%;
-      gap: 1.2vw;
+      border: 0.18cqh dashed rgba(0, 46, 153, 0.45);
+      padding: 0.25cqh 2.5%;
+      gap: 1.2cqw;
       animation: logoFloatBreath 5.2s ease-in-out infinite;
     }
 
@@ -145,9 +219,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 1.1vw;
+      gap: 1.1cqw;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.72rem, 1.38vh, 1.08rem);
+      font-size: clamp(0.72rem, 1.42cqh, 1.12rem);
       font-weight: 700;
       letter-spacing: 0.05em;
       color: var(--iom-blue);
@@ -155,8 +229,8 @@
     }
 
     .logo-placeholder-dot {
-      width: 0.8vh;
-      height: 0.8vh;
+      width: 0.8cqh;
+      height: 0.8cqh;
       border-radius: 50%;
       background-color: var(--gold-bright);
       flex-shrink: 0;
@@ -177,7 +251,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 0.12vh;
+      gap: 0.12cqh;
     }
 
     @keyframes culturalTitleDrift {
@@ -186,7 +260,7 @@
         letter-spacing: 0.06em;
       }
       50% {
-        transform: translate3d(0, -0.18vh, 0) scale(1.018);
+        transform: translate3d(0, -0.18cqh, 0) scale(1.018);
         letter-spacing: 0.075em;
       }
     }
@@ -196,14 +270,14 @@
       z-index: 6;
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(1.38rem, 2.85vh, 2.3rem);
+      font-size: clamp(1.38rem, 2.85cqh, 2.3rem);
       font-weight: 900;
       letter-spacing: 0.06em;
       line-height: 1.04;
       color: var(--iom-blue);
       text-transform: uppercase;
       text-align: center;
-      text-shadow: 0 0.2vh 0.9vh rgba(251, 251, 253, 0.96);
+      text-shadow: 0 0.2cqh 0.9cqh rgba(251, 251, 253, 0.96);
       animation: culturalTitleDrift 4.8s ease-in-out infinite;
     }
 
@@ -219,7 +293,7 @@
 
     .hero-composite-svg {
       width: 96%;
-      max-height: 34.5vh;
+      max-height: 34.5cqh;
       height: auto;
       overflow: visible;
       display: block;
@@ -308,7 +382,7 @@
       animation-delay: 0.6s;
     }
 
-    /* Tightly spaced lower stack: Activity Pills -> Edge-to-Edge Golden Banner -> Single-Line Schedule */
+    /* Lower stack: Activity Pills -> Edge-to-Edge Golden Banner -> Single-Line Schedule */
     .lower-info-stack {
       position: relative;
       z-index: 10;
@@ -319,7 +393,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 0.72vh;
+      gap: 0.72cqh;
     }
 
     .pillars-list {
@@ -328,7 +402,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.46vh;
+      gap: 0.46cqh;
     }
 
     @keyframes rowGentleBob {
@@ -336,7 +410,7 @@
         transform: translate3d(0, 0, 0);
       }
       50% {
-        transform: translate3d(0, -0.2vh, 0);
+        transform: translate3d(0, -0.2cqh, 0);
       }
     }
 
@@ -344,13 +418,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 2.2vw;
-      padding: 0.32vh 4.2%;
+      gap: 2.2cqw;
+      padding: 0.32cqh 4.2%;
       border-radius: 999px;
       background-color: rgba(251, 251, 253, 0.94);
-      border: 0.14vh solid rgba(0, 46, 153, 0.14);
+      border: 0.14cqh solid rgba(0, 46, 153, 0.14);
       opacity: 0;
-      transform: translate3d(0, 0.9vh, 0);
+      transform: translate3d(0, 0.9cqh, 0);
       transition:
         opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
@@ -369,12 +443,12 @@
       background-color: var(--bg-canvas);
       border-color: rgba(245, 166, 20, 0.78);
       transform: translate3d(0, 0, 0) scale(1.035);
-      box-shadow: 0 0.4vh 1.2vh rgba(0, 46, 153, 0.13);
+      box-shadow: 0 0.4cqh 1.2cqh rgba(0, 46, 153, 0.13);
     }
 
     .pillar-icon-svg {
-      width: 2.7vh;
-      height: 2.7vh;
+      width: 2.7cqh;
+      height: 2.7cqh;
       flex-shrink: 0;
       overflow: visible;
     }
@@ -425,7 +499,7 @@
     .pillar-label {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.88rem, 1.9vh, 1.5rem);
+      font-size: clamp(0.88rem, 1.9cqh, 1.5rem);
       font-weight: 700;
       letter-spacing: 0.045em;
       line-height: 1.16;
@@ -446,7 +520,7 @@
         transform: translate3d(0, 0, 0) scaleY(1);
       }
       50% {
-        transform: translate3d(0, -0.22vh, 0) scaleY(1.015);
+        transform: translate3d(0, -0.22cqh, 0) scaleY(1.015);
       }
     }
 
@@ -472,7 +546,7 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      padding: 0.78vh 4%;
+      padding: 0.78cqh 4%;
       border-radius: 0;
       background: linear-gradient(
         90deg,
@@ -480,14 +554,14 @@
         var(--gold-banner-mid) 50%,
         var(--gold-banner-end) 100%
       );
-      border-top: 0.18vh solid rgba(255, 245, 198, 0.92);
-      border-bottom: 0.18vh solid rgba(20, 17, 11, 0.36);
-      box-shadow: 0 0.32vh 1vh rgba(20, 17, 11, 0.15);
+      border-top: 0.18cqh solid rgba(255, 245, 198, 0.92);
+      border-bottom: 0.18cqh solid rgba(20, 17, 11, 0.36);
+      box-shadow: 0 0.32cqh 1cqh rgba(20, 17, 11, 0.15);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.16vh;
+      gap: 0.16cqh;
       animation: calmBreathingGlide 7.4s ease-in-out infinite;
     }
 
@@ -496,14 +570,14 @@
       z-index: 2;
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.95rem, 2.02vh, 1.62rem);
+      font-size: clamp(0.95rem, 2.02cqh, 1.62rem);
       font-weight: 900;
       letter-spacing: 0.045em;
       line-height: 1.18;
       color: var(--ink-black);
       text-transform: uppercase;
       white-space: nowrap;
-      text-shadow: 0 0.08vh 0 rgba(255, 242, 190, 0.45);
+      text-shadow: 0 0.08cqh 0 rgba(255, 242, 190, 0.45);
     }
 
     .callout-sheen-layer {
@@ -526,21 +600,21 @@
     /* Two single-line, non-wrapping schedule rows */
     .schedule-box {
       width: 92%;
-      margin-top: 0.24vh;
-      padding: 0.56vh 2%;
-      border-top: 0.16vh solid rgba(0, 46, 153, 0.24);
-      border-bottom: 0.16vh solid rgba(0, 46, 153, 0.24);
-      background-color: rgba(251, 251, 253, 0.9);
+      margin-top: 0.24cqh;
+      padding: 0.56cqh 2%;
+      border-top: none;
+      border-bottom: none;
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.22vh;
+      gap: 0.22cqh;
     }
 
     .schedule-line {
       margin: 0;
       font-family: "Montserrat", sans-serif;
-      font-size: clamp(0.75rem, 1.6vh, 1.3rem);
+      font-size: clamp(0.75rem, 1.6cqh, 1.3rem);
       font-weight: 800;
       letter-spacing: 0.03em;
       line-height: 1.24;
@@ -551,6 +625,9 @@
 
     /* Respect reduced-motion preferences */
     @media (prefers-reduced-motion: reduce) {
+      .ambient-aurora-layer,
+      .ambient-ribbon-layer,
+      .foreground-safe-stage,
       .logo-slot,
       .cultural-day-title,
       .woven-fabric-group,
@@ -584,180 +661,184 @@
 </head>
 <body>
   <div class="display-container" id="displayContainer" aria-label="IOM Ethiopia Cultural Day End of Year 2026">
-    <!-- Subtle Warm Radial Glow -->
-    <div class="ambient-glow" aria-hidden="true"></div>
+    <!-- Continuous Full-Screen Ambient Aurora & Light Ribbon Layers -->
+    <div class="ambient-aurora-layer" aria-hidden="true"></div>
+    <div class="ambient-ribbon-layer" aria-hidden="true"></div>
 
-    <!-- Full-Bleed Responsive HTML5 Canvas for Centered Firework Burst & Twinkling Sparkles -->
+    <!-- Full-Bleed Responsive HTML5 Canvas for Ambient Ribbons, Bokeh Orbs, and Multi-Zone Fireworks -->
     <canvas class="celebration-canvas" id="celebrationCanvas" aria-hidden="true"></canvas>
 
-    <!-- Top Logo Slot (IOMLogo.png with automatic fallback placeholder) -->
-    <header class="brand-header">
-      <div class="logo-slot" id="logoSlot">
-        <img
-          id="iomLogoImg"
-          src="IOMLogo.png"
-          alt="IOM Logo"
-        />
-        <span class="logo-placeholder-label" id="logoFallbackLabel">
-          <span class="logo-placeholder-dot" aria-hidden="true"></span>
-          <span>IOMLogo.png</span>
-        </span>
-      </div>
-    </header>
-
-    <!-- Hero Centerpiece: CULTURAL DAY + Woven Golden END OF YEAR + Periwinkle 2026 -->
-    <main class="hero-stage">
-      <h1 class="cultural-day-title">CULTURAL DAY</h1>
-
-      <div class="hero-artwork-wrap">
-        <svg
-          class="hero-composite-svg"
-          viewBox="0 0 900 540"
-          role="img"
-          aria-label="End of Year 2026"
-        >
-          <defs>
-            <!-- Clip path for stacked END / OF / YEAR -->
-            <clipPath id="endOfYearClip">
-              <text
-                x="450"
-                y="142"
-                text-anchor="middle"
-                font-family="Montserrat, sans-serif"
-                font-size="162"
-                font-weight="900"
-                letter-spacing="10"
-              >END</text>
-              <text
-                x="450"
-                y="314"
-                text-anchor="middle"
-                font-family="Montserrat, sans-serif"
-                font-size="162"
-                font-weight="900"
-                letter-spacing="14"
-              >OF</text>
-              <text
-                x="450"
-                y="486"
-                text-anchor="middle"
-                font-family="Montserrat, sans-serif"
-                font-size="162"
-                font-weight="900"
-                letter-spacing="8"
-              >YEAR</text>
-            </clipPath>
-
-            <!-- Woven golden-amber textile pattern -->
-            <pattern id="goldenWeavePattern" width="84" height="84" patternUnits="userSpaceOnUse">
-              <rect width="84" height="84" fill="#9E6814" />
-              <path d="M-10 14L94 74M-10 42L94 102M-10 -14L94 46" stroke="#F8C846" stroke-width="7.5" stroke-linecap="round" />
-              <path d="M-10 26L94 86M-10 54L94 114M-10 -2L94 58" stroke="#5A3808" stroke-width="4.5" stroke-linecap="round" />
-              <path d="M94 14L-10 74M94 42L-10 102M94 -14L-10 46" stroke="#E5A220" stroke-width="6.5" stroke-linecap="round" opacity="0.88" />
-              <path d="M94 24L-10 84M94 -4L-10 56" stroke="#FFE38A" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
-              <circle cx="22" cy="24" r="6" fill="#FFF3B8" fill-opacity="0.72" />
-              <circle cx="64" cy="56" r="7.5" fill="#FFD452" fill-opacity="0.65" />
-              <circle cx="46" cy="14" r="4.5" fill="#FFF7D1" fill-opacity="0.8" />
-              <circle cx="16" cy="68" r="5" fill="#F7B32B" fill-opacity="0.7" />
-            </pattern>
-
-            <!-- Moving light sheen gradient -->
-            <linearGradient id="goldGlintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#FFF6CC" stop-opacity="0" />
-              <stop offset="50%" stop-color="#FFF6CC" stop-opacity="0.56" />
-              <stop offset="100%" stop-color="#FFF6CC" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-
-          <!-- Clipped Golden Woven END OF YEAR -->
-          <g clip-path="url(#endOfYearClip)">
-            <g class="woven-fabric-group">
-              <rect x="-80" y="-60" width="1060" height="660" fill="url(#goldenWeavePattern)" />
-            </g>
-            <rect
-              class="light-sweep-rect"
-              x="160"
-              y="-40"
-              width="250"
-              height="620"
-              transform="skewX(-22)"
-              fill="url(#goldGlintGrad)"
-            />
-          </g>
-
-          <!-- Overlapping Periwinkle-Blue '2026' Numerals -->
-          <g class="year-numerals-group">
-            <path
-              class="year-stroke"
-              d="M 84 162 C 108 106, 208 98, 234 160 C 260 222, 170 300, 80 382 L 242 382"
-            />
-            <ellipse
-              class="year-stroke year-stroke--d2"
-              cx="368"
-              cy="248"
-              rx="84"
-              ry="138"
-            />
-            <path
-              class="year-stroke year-stroke--d3"
-              d="M 514 162 C 538 106, 638 98, 664 160 C 690 222, 600 300, 510 382 L 672 382"
-            />
-            <path
-              class="year-stroke year-stroke--d4"
-              d="M 840 116 C 760 148, 716 232, 722 308 C 728 364, 766 388, 810 386 C 854 384, 882 350, 880 308 C 878 266, 846 240, 802 242 C 760 244, 730 274, 724 310"
-            />
-          </g>
-        </svg>
-      </div>
-    </main>
-
-    <!-- Lower Stack: Activity Pills -> Edge-to-Edge Golden Banner -> Single-Line Schedule -->
-    <section class="lower-info-stack" aria-label="Activities, Callout, and Schedule">
-      <div class="pillars-list" id="pillarsList">
-        <div class="pillar-row" data-step="0">
-          <svg class="pillar-icon-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <path class="icon-steam" d="M14 13C12.5 10.5 15.5 8 14 5.5" stroke="#E59608" stroke-width="2.4" stroke-linecap="round" />
-            <path class="icon-steam" d="M21 12C19.5 9.5 22.5 7 21 4.5" stroke="#002E99" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M7 18H33C33 26.5 27 32 20 32C13 32 7 26.5 7 18Z" fill="#DCE6FA" stroke="#002E99" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M13 35H27" stroke="#002E99" stroke-width="2.6" stroke-linecap="round" />
-          </svg>
-          <p class="pillar-label">ASSORTED FOOD TASTING</p>
+    <!-- Foreground Content Layer with Gentle Anti-Burn-In Pixel-Shift Micro-Orbit -->
+    <div class="foreground-safe-stage">
+      <!-- Top Logo Slot (IOM75logo.png with automatic dashed-box fallback placeholder) -->
+      <header class="brand-header">
+        <div class="logo-slot" id="logoSlot">
+          <img
+            id="iom-logo-img"
+            src="./IOM75logo.png"
+            alt="IOM 75 Logo"
+          />
+          <span class="logo-placeholder-label" id="logoFallbackLabel">
+            <span class="logo-placeholder-dot" aria-hidden="true"></span>
+            <span>IOM75logo.png</span>
+          </span>
         </div>
+      </header>
 
-        <div class="pillar-row" data-step="1">
-          <svg class="pillar-icon-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <g class="icon-star-main">
-              <path d="M20 6L24.2 14.5L33.5 15.8L26.7 22.4L28.4 31.7L20 27.2L11.6 31.7L13.3 22.4L6.5 15.8L15.8 14.5L20 6Z" fill="#F5A614" stroke="#002E99" stroke-width="2.3" stroke-linejoin="round" />
+      <!-- Hero Centerpiece: CULTURAL DAY + Woven Golden END OF YEAR + Periwinkle 2026 -->
+      <main class="hero-stage">
+        <h1 class="cultural-day-title">CULTURAL DAY</h1>
+
+        <div class="hero-artwork-wrap">
+          <svg
+            class="hero-composite-svg"
+            viewBox="0 0 900 540"
+            role="img"
+            aria-label="End of Year 2026"
+          >
+            <defs>
+              <!-- Clip path for stacked END / OF / YEAR -->
+              <clipPath id="endOfYearClip">
+                <text
+                  x="450"
+                  y="142"
+                  text-anchor="middle"
+                  font-family="Montserrat, sans-serif"
+                  font-size="162"
+                  font-weight="900"
+                  letter-spacing="10"
+                >END</text>
+                <text
+                  x="450"
+                  y="314"
+                  text-anchor="middle"
+                  font-family="Montserrat, sans-serif"
+                  font-size="162"
+                  font-weight="900"
+                  letter-spacing="14"
+                >OF</text>
+                <text
+                  x="450"
+                  y="486"
+                  text-anchor="middle"
+                  font-family="Montserrat, sans-serif"
+                  font-size="162"
+                  font-weight="900"
+                  letter-spacing="8"
+                >YEAR</text>
+              </clipPath>
+
+              <!-- Woven golden-amber textile pattern -->
+              <pattern id="goldenWeavePattern" width="84" height="84" patternUnits="userSpaceOnUse">
+                <rect width="84" height="84" fill="#9E6814" />
+                <path d="M-10 14L94 74M-10 42L94 102M-10 -14L94 46" stroke="#F8C846" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M-10 26L94 86M-10 54L94 114M-10 -2L94 58" stroke="#5A3808" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M94 14L-10 74M94 42L-10 102M94 -14L-10 46" stroke="#E5A220" stroke-width="6.5" stroke-linecap="round" opacity="0.88" />
+                <path d="M94 24L-10 84M94 -4L-10 56" stroke="#FFE38A" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+                <circle cx="22" cy="24" r="6" fill="#FFF3B8" fill-opacity="0.72" />
+                <circle cx="64" cy="56" r="7.5" fill="#FFD452" fill-opacity="0.65" />
+                <circle cx="46" cy="14" r="4.5" fill="#FFF7D1" fill-opacity="0.8" />
+                <circle cx="16" cy="68" r="5" fill="#F7B32B" fill-opacity="0.7" />
+              </pattern>
+
+              <!-- Moving light sheen gradient -->
+              <linearGradient id="goldGlintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFF6CC" stop-opacity="0" />
+                <stop offset="50%" stop-color="#FFF6CC" stop-opacity="0.56" />
+                <stop offset="100%" stop-color="#FFF6CC" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Clipped Golden Woven END OF YEAR -->
+            <g clip-path="url(#endOfYearClip)">
+              <g class="woven-fabric-group">
+                <rect x="-80" y="-60" width="1060" height="660" fill="url(#goldenWeavePattern)" />
+              </g>
+              <rect
+                class="light-sweep-rect"
+                x="160"
+                y="-40"
+                width="250"
+                height="620"
+                transform="skewX(-22)"
+                fill="url(#goldGlintGrad)"
+              />
+            </g>
+
+            <!-- Overlapping Periwinkle-Blue '2026' Numerals -->
+            <g class="year-numerals-group">
+              <path
+                class="year-stroke"
+                d="M 84 162 C 108 106, 208 98, 234 160 C 260 222, 170 300, 80 382 L 242 382"
+              />
+              <ellipse
+                class="year-stroke year-stroke--d2"
+                cx="368"
+                cy="248"
+                rx="84"
+                ry="138"
+              />
+              <path
+                class="year-stroke year-stroke--d3"
+                d="M 514 162 C 538 106, 638 98, 664 160 C 690 222, 600 300, 510 382 L 672 382"
+              />
+              <path
+                class="year-stroke year-stroke--d4"
+                d="M 840 116 C 760 148, 716 232, 722 308 C 728 364, 766 388, 810 386 C 854 384, 882 350, 880 308 C 878 266, 846 240, 802 242 C 760 244, 730 274, 724 310"
+              />
             </g>
           </svg>
-          <p class="pillar-label">FUN &amp; GAMES</p>
+        </div>
+      </main>
+
+      <!-- Lower Stack: Activity Pills -> Edge-to-Edge Golden Banner -> Single-Line Schedule -->
+      <section class="lower-info-stack" aria-label="Activities, Callout, and Schedule">
+        <div class="pillars-list" id="pillarsList">
+          <div class="pillar-row" data-step="0">
+            <svg class="pillar-icon-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path class="icon-steam" d="M14 13C12.5 10.5 15.5 8 14 5.5" stroke="#E59608" stroke-width="2.4" stroke-linecap="round" />
+              <path class="icon-steam" d="M21 12C19.5 9.5 22.5 7 21 4.5" stroke="#002E99" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M7 18H33C33 26.5 27 32 20 32C13 32 7 26.5 7 18Z" fill="#DCE6FA" stroke="#002E99" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M13 35H27" stroke="#002E99" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+            <p class="pillar-label">ASSORTED FOOD TASTING</p>
+          </div>
+
+          <div class="pillar-row" data-step="1">
+            <svg class="pillar-icon-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <g class="icon-star-main">
+                <path d="M20 6L24.2 14.5L33.5 15.8L26.7 22.4L28.4 31.7L20 27.2L11.6 31.7L13.3 22.4L6.5 15.8L15.8 14.5L20 6Z" fill="#F5A614" stroke="#002E99" stroke-width="2.3" stroke-linejoin="round" />
+              </g>
+            </svg>
+            <p class="pillar-label">FUN &amp; GAMES</p>
+          </div>
+
+          <div class="pillar-row" data-step="2">
+            <svg class="pillar-icon-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <g class="icon-music-note">
+                <path d="M15 28V11L31 8V25" stroke="#002E99" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="11.5" cy="28" r="4.5" fill="#F5A614" stroke="#002E99" stroke-width="2.4" />
+                <circle cx="27.5" cy="25" r="4.5" fill="#7B96D4" stroke="#002E99" stroke-width="2.4" />
+              </g>
+            </svg>
+            <p class="pillar-label">INTERNATIONAL MUSIC</p>
+          </div>
         </div>
 
-        <div class="pillar-row" data-step="2">
-          <svg class="pillar-icon-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <g class="icon-music-note">
-              <path d="M15 28V11L31 8V25" stroke="#002E99" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="11.5" cy="28" r="4.5" fill="#F5A614" stroke="#002E99" stroke-width="2.4" />
-              <circle cx="27.5" cy="25" r="4.5" fill="#7B96D4" stroke="#002E99" stroke-width="2.4" />
-            </g>
-          </svg>
-          <p class="pillar-label">INTERNATIONAL MUSIC</p>
+        <!-- Full-Width Edge-to-Edge Golden Banner with Crisp Black Two-Line Callout -->
+        <div class="cultural-callout-banner">
+          <div class="callout-sheen-layer" aria-hidden="true"></div>
+          <p class="cultural-callout-line">WEAR TRADITIONAL CLOTHES,</p>
+          <p class="cultural-callout-line">BRING CULTURAL FOOD</p>
         </div>
-      </div>
 
-      <!-- Full-Width Edge-to-Edge Golden Banner with Crisp Black Two-Line Callout -->
-      <div class="cultural-callout-banner">
-        <div class="callout-sheen-layer" aria-hidden="true"></div>
-        <p class="cultural-callout-line">WEAR TRADITIONAL CLOTHES,</p>
-        <p class="cultural-callout-line">BRING CULTURAL FOOD</p>
-      </div>
-
-      <!-- Two Single-Line, Non-Wrapping Schedule Rows -->
-      <div class="schedule-box">
-        <p class="schedule-line">FRIDAY 18 DECEMBER | 1:00PM - 5:00PM</p>
-        <p class="schedule-line">IOM MAIN OFFICE - GROUND FLOOR</p>
-      </div>
-    </section>
+        <!-- Two Single-Line, Non-Wrapping Schedule Rows -->
+        <div class="schedule-box">
+          <p class="schedule-line">FRIDAY 18 DECEMBER | 1:00PM - 5:00PM</p>
+          <p class="schedule-line">IOM MAIN OFFICE - GROUND FLOOR</p>
+        </div>
+      </section>
+    </div>
   </div>
 
   <script>
@@ -767,9 +848,9 @@
         const canvas = document.getElementById("celebrationCanvas");
         const ctx = canvas ? canvas.getContext("2d") : null;
         const logoSlot = document.getElementById("logoSlot");
-        const logoImg = document.getElementById("iomLogoImg");
+        const logoImg = document.getElementById("iom-logo-img");
 
-        /* Logo image load/error fallback handling */
+        /* Logo image load/error fallback handling for ./IOM75logo.png */
         if (logoImg && logoSlot) {
           const markLoaded = function () {
             if (logoImg.naturalWidth > 0 && logoImg.naturalHeight > 0) {
@@ -805,6 +886,19 @@
         let dpr = 1;
         const bursts = [];
         const sparkles = [];
+        const ribbons = [];
+
+        /* Distributed anchor coordinates covering corners, edges, and center for continuous LED refresh */
+        const BURST_ZONES = [
+          { rx: 0.50, ry: 0.36, scale: 1.00 },
+          { rx: 0.18, ry: 0.14, scale: 0.72 },
+          { rx: 0.82, ry: 0.16, scale: 0.72 },
+          { rx: 0.16, ry: 0.56, scale: 0.76 },
+          { rx: 0.84, ry: 0.54, scale: 0.76 },
+          { rx: 0.22, ry: 0.90, scale: 0.74 },
+          { rx: 0.78, ry: 0.91, scale: 0.74 }
+        ];
+        let zoneCursor = 0;
 
         function resizeCanvas() {
           if (!container || !canvas || !ctx) return;
@@ -817,36 +911,51 @@
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        function initSparkles() {
+        function initAmbientElements() {
           sparkles.length = 0;
-          const total = 34;
-          for (let i = 0; i < total; i++) {
-            const isBokeh = i % 3 === 0;
+          const totalSparkles = 56;
+          for (let i = 0; i < totalSparkles; i++) {
+            const kind = i % 4;
             sparkles.push({
               x: Math.random() * width,
               y: Math.random() * height,
-              radius: isBokeh ? 2.8 + Math.random() * 3.4 : 1.3 + Math.random() * 1.8,
+              radius: kind === 0 ? 4.5 + Math.random() * 5.5 : 1.6 + Math.random() * 2.4,
               phase: Math.random() * Math.PI * 2,
-              speed: 0.025 + Math.random() * 0.03,
-              driftX: (Math.random() - 0.5) * 0.28,
-              driftY: -0.22 - Math.random() * 0.34,
+              speed: 0.022 + Math.random() * 0.028,
+              driftX: (Math.random() - 0.5) * 0.52,
+              driftY: -0.26 - Math.random() * 0.42,
+              rotation: Math.random() * Math.PI * 2,
+              rotSpeed: (Math.random() - 0.5) * 0.03,
               color: PALETTE[i % PALETTE.length],
-              isBokeh
+              kind
+            });
+          }
+
+          ribbons.length = 0;
+          for (let r = 0; r < 4; r++) {
+            ribbons.push({
+              yRatio: 0.12 + r * 0.25,
+              amplitude: 22 + r * 8,
+              wavelength: 0.0065 + r * 0.0014,
+              phase: r * 1.4,
+              speed: 0.012 + r * 0.003,
+              lineWidth: 16 + r * 6,
+              color: PALETTE[r % PALETTE.length]
             });
           }
         }
 
-        function spawnCenterBurst() {
+        function spawnZoneBurst(zone) {
           if (!width || !height) return;
-          const x = width * 0.5;
-          const y = height * 0.36;
-          const count = 88;
-          const maxRadius = Math.min(width, height) * 0.44;
+          const x = width * zone.rx + (Math.random() - 0.5) * width * 0.05;
+          const y = height * zone.ry + (Math.random() - 0.5) * height * 0.04;
+          const count = Math.round(72 * zone.scale);
+          const maxRadius = Math.min(width, height) * 0.4 * zone.scale;
           const particles = [];
 
           for (let i = 0; i < count; i++) {
             const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.09;
-            const speed = (0.78 + Math.random() * 0.64) * (maxRadius / 46);
+            const speed = (0.76 + Math.random() * 0.64) * (maxRadius / 46);
             const colorChoice =
               i % 4 === 0 ? PALETTE[0] :
               i % 3 === 0 ? PALETTE[1] :
@@ -858,23 +967,27 @@
               prevY: y,
               vx: Math.cos(angle) * speed,
               vy: Math.sin(angle) * speed,
-              size: 2.6 + Math.random() * 2.4,
+              size: (2.2 + Math.random() * 2.1) * Math.max(0.78, zone.scale),
               color: colorChoice
             });
           }
 
-          bursts.length = 0;
+          if (bursts.length > 3) {
+            bursts.shift();
+          }
+
           bursts.push({
             cx: x,
             cy: y,
+            scale: zone.scale,
             age: 0,
-            maxAge: 124,
+            maxAge: 120,
             particles,
-            ringColor: PALETTE[2]
+            ringColor: zone.scale > 0.9 ? PALETTE[2] : PALETTE[1]
           });
         }
 
-        let lastCenter = 0;
+        let lastBurstTime = 0;
 
         function renderFrame(ts) {
           try {
@@ -882,37 +995,83 @@
             if (!width || !height) resizeCanvas();
             ctx.clearRect(0, 0, width, height);
 
-            /* Subtle ambient twinkling sparkles */
+            /* Flowing full-width kinetic light ribbons across top, middle, and bottom */
+            for (let r = 0; r < ribbons.length; r++) {
+              const rb = ribbons[r];
+              if (!prefersReducedMotion) {
+                rb.phase += rb.speed;
+              }
+              const baseY = height * rb.yRatio;
+              ctx.save();
+              ctx.strokeStyle = `rgba(${rb.color.r}, ${rb.color.g}, ${rb.color.b}, 0.065)`;
+              ctx.lineWidth = rb.lineWidth;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              for (let x = -20; x <= width + 20; x += 18) {
+                const y =
+                  baseY +
+                  Math.sin(x * rb.wavelength + rb.phase) * rb.amplitude +
+                  Math.cos(x * rb.wavelength * 0.5 - rb.phase * 0.7) * (rb.amplitude * 0.45);
+                if (x === -20) {
+                  ctx.moveTo(x, y);
+                } else {
+                  ctx.lineTo(x, y);
+                }
+              }
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            /* Continuous full-screen bokeh orbs, geometric confetti, and twinkling sparkles */
             for (let i = 0; i < sparkles.length; i++) {
               const s = sparkles[i];
               if (!prefersReducedMotion) {
                 s.phase += s.speed;
-                s.x += s.driftX;
+                s.x += s.driftX + Math.sin(s.phase * 0.6) * 0.18;
                 s.y += s.driftY;
-                if (s.y < -12) {
-                  s.y = height + 12;
+                s.rotation += s.rotSpeed;
+                if (s.y < -14) {
+                  s.y = height + 14;
                   s.x = Math.random() * width;
                 }
-                if (s.x < -12) s.x = width + 12;
-                if (s.x > width + 12) s.x = -12;
+                if (s.x < -14) s.x = width + 14;
+                if (s.x > width + 14) s.x = -14;
               }
 
               const pulse = prefersReducedMotion ? 0.65 : 0.5 + 0.5 * Math.sin(s.phase);
-              const alpha = s.isBokeh ? 0.1 + 0.12 * pulse : 0.18 + 0.28 * pulse;
-              ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(s.x, s.y, s.radius * (0.85 + 0.25 * pulse), 0, Math.PI * 2);
-              ctx.fill();
+              if (s.kind === 0) {
+                const alpha = 0.08 + 0.09 * pulse;
+                ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius * (0.9 + 0.2 * pulse), 0, Math.PI * 2);
+                ctx.fill();
+              } else if (s.kind === 1) {
+                const alpha = 0.16 + 0.2 * pulse;
+                ctx.save();
+                ctx.translate(s.x, s.y);
+                ctx.rotate(s.rotation);
+                ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${alpha.toFixed(3)})`;
+                ctx.fillRect(-s.radius, -s.radius * 0.55, s.radius * 2, s.radius * 1.1);
+                ctx.restore();
+              } else {
+                const alpha = 0.18 + 0.26 * pulse;
+                ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${alpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius * (0.85 + 0.25 * pulse), 0, Math.PI * 2);
+                ctx.fill();
+              }
             }
 
             if (prefersReducedMotion) {
               return;
             }
 
-            /* Smoothly looping centered celebratory firework burst */
-            if (!lastCenter || ts - lastCenter > 3200) {
-              spawnCenterBurst();
-              lastCenter = ts;
+            /* Periodic multi-zone celebratory firework bursts across edges, corners, and center */
+            if (!lastBurstTime || ts - lastBurstTime > 1750) {
+              const zone = BURST_ZONES[zoneCursor % BURST_ZONES.length];
+              zoneCursor += 1;
+              spawnZoneBurst(zone);
+              lastBurstTime = ts;
             }
 
             for (let b = bursts.length - 1; b >= 0; b--) {
@@ -925,33 +1084,34 @@
               }
 
               const fade = t < 0.14 ? t / 0.14 : Math.pow(1 - (t - 0.14) / 0.86, 1.25);
-              const alpha = Math.max(0, fade * 0.9);
+              const alpha = Math.max(0, fade * 0.86);
 
               if (t < 0.78) {
                 const rProg = t / 0.78;
-                const radius = rProg * Math.min(width, height) * 0.35;
-                ctx.strokeStyle = `rgba(${burst.ringColor.r}, ${burst.ringColor.g}, ${burst.ringColor.b}, ${(alpha * 0.65 * (1 - rProg)).toFixed(3)})`;
-                ctx.lineWidth = 3;
+                const radius = rProg * Math.min(width, height) * 0.32 * burst.scale;
+                ctx.strokeStyle = `rgba(${burst.ringColor.r}, ${burst.ringColor.g}, ${burst.ringColor.b}, ${(alpha * 0.58 * (1 - rProg)).toFixed(3)})`;
+                ctx.lineWidth = 2.6;
                 ctx.beginPath();
                 ctx.arc(burst.cx, burst.cy, radius, 0, Math.PI * 2);
                 ctx.stroke();
 
-                const coreGlow = (1 - rProg) * 0.28;
+                const coreGlow = (1 - rProg) * 0.24;
                 if (coreGlow > 0.01) {
+                  const glowR = Math.min(width, height) * 0.2 * burst.scale;
                   const grad = ctx.createRadialGradient(
                     burst.cx,
                     burst.cy,
                     2,
                     burst.cx,
                     burst.cy,
-                    Math.min(width, height) * 0.22
+                    glowR
                   );
                   grad.addColorStop(0, `rgba(245, 166, 20, ${coreGlow.toFixed(3)})`);
                   grad.addColorStop(0.55, `rgba(123, 150, 212, ${(coreGlow * 0.45).toFixed(3)})`);
                   grad.addColorStop(1, "rgba(251, 251, 253, 0)");
                   ctx.fillStyle = grad;
                   ctx.beginPath();
-                  ctx.arc(burst.cx, burst.cy, Math.min(width, height) * 0.22, 0, Math.PI * 2);
+                  ctx.arc(burst.cx, burst.cy, glowR, 0, Math.PI * 2);
                   ctx.fill();
                 }
               }
@@ -965,7 +1125,7 @@
                 pt.x += pt.vx;
                 pt.y += pt.vy;
 
-                ctx.strokeStyle = `rgba(${pt.color.r}, ${pt.color.g}, ${pt.color.b}, ${(alpha * 0.85).toFixed(3)})`;
+                ctx.strokeStyle = `rgba(${pt.color.r}, ${pt.color.g}, ${pt.color.b}, ${(alpha * 0.82).toFixed(3)})`;
                 ctx.lineWidth = pt.size * 1.05;
                 ctx.lineCap = "round";
                 ctx.beginPath();
@@ -1018,15 +1178,15 @@
         }
 
         resizeCanvas();
-        initSparkles();
+        initAmbientElements();
         if (!prefersReducedMotion) {
-          spawnCenterBurst();
+          spawnZoneBurst(BURST_ZONES[0]);
         }
         startActivityLoop();
 
         window.addEventListener("resize", () => {
           resizeCanvas();
-          initSparkles();
+          initAmbientElements();
         });
 
         window.requestAnimationFrame(renderFrame);
@@ -1039,4 +1199,3 @@
   </script>
 </body>
 </html>
-```
