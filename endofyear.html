@@ -121,29 +121,7 @@
       pointer-events: none;
       display: block;
     }
-
-    /* Imperceptible LED/OLED burn-in protection micro-orbit on foreground content layer */
-    @keyframes pixelShiftMicroOrbit {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0);
-      }
-      16% {
-        transform: translate3d(3px, -2px, 0);
-      }
-      33% {
-        transform: translate3d(4px, 2px, 0);
-      }
-      50% {
-        transform: translate3d(0px, 4px, 0);
-      }
-      66% {
-        transform: translate3d(-4px, 2px, 0);
-      }
-      83% {
-        transform: translate3d(-3px, -3px, 0);
-      }
-    }
-
+    
     .foreground-safe-stage {
       position: relative;
       z-index: 5;
